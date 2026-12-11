@@ -243,3 +243,79 @@ suffisent.
 
 > Pensez à `php artisan down` avant et `php artisan up` après si la
 > livraison comporte des migrations.
+
+---
+
+## 11. Mise en ligne automatique depuis GitHub
+
+Une fois cette section suivie, il n'y a plus rien à téléverser : **un push
+sur `main` met le site à jour**. GitHub lance les tests, compile le site
+(`vendor/` sans outils de développement, feuilles de style), l'envoie par
+SSH, puis termine l'installation sur le serveur (`migrate`, caches).
+
+Le tout est décrit dans `.github/workflows/deploiement.yml`. La fin de
+l'installation côté serveur est `deploy/apres-deploiement.sh`, qui peut
+aussi se lancer à la main en SSH.
+
+Ce qui n'est **jamais** envoyé ni effacé : `.env`, `storage/` (images
+téléversées, journaux), `bootstrap/cache/`, et `index.php` / `.htaccess` de
+la racine du domaine, adaptés au serveur.
+
+Si un test échoue, rien ne part : le site reste sur la version précédente.
+
+### Une seule fois : la clé SSH
+
+Sur le poste de travail, dans Git Bash :
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/escat-deploiement -N "" -C "github-actions escat.org"
+```
+
+Dans hPanel → **Avancé → Accès SSH** : activez l'accès, notez l'**IP**, le
+**port** (65002 chez Hostinger) et l'**utilisateur**, puis ajoutez la clé
+publique (contenu de `~/.ssh/escat-deploiement.pub`).
+
+Relevez l'empreinte du serveur (remplacez IP et port) :
+
+```bash
+ssh-keyscan -p 65002 IP_DU_SERVEUR
+```
+
+### Une seule fois : les réglages GitHub
+
+Dépôt → **Settings → Environments** → créez `production`. Puis
+**Settings → Secrets and variables → Actions** :
+
+| Onglet *Secrets* | Valeur |
+|---|---|
+| `DEPLOY_HOST` | l'IP du serveur |
+| `DEPLOY_PORT` | `65002` |
+| `DEPLOY_USER` | l'utilisateur SSH (`u123456789`) |
+| `DEPLOY_SSH_KEY` | le contenu **entier** de `~/.ssh/escat-deploiement` (la clé privée) |
+| `DEPLOY_KNOWN_HOSTS` | la sortie de `ssh-keyscan` ci-dessus |
+
+| Onglet *Variables* | Valeur (chemins relatifs au dossier personnel) |
+|---|---|
+| `DEPLOY_PUBLIC_DIR` | `domains/escat.org/public_html` |
+| `DEPLOY_APP_DIR` | `domains/escat.org/public_html/website` |
+| `DEPLOY_PHP_BIN` | facultatif : `php8.3` si `php -v` n'affiche pas 8.2 ou plus |
+
+Vérifiez les deux chemins en SSH (`ls domains/escat.org/public_html`) : le
+premier contient `index.php` et `build/`, le second `artisan` et `.env`.
+
+La clé privée ne quitte jamais GitHub ; supprimez-la du poste une fois
+copiée si vous ne vous en servez pas ailleurs.
+
+### Au quotidien
+
+```bash
+git push origin main
+```
+
+L'onglet **Actions** du dépôt montre l'avancement ; le site passe en
+maintenance une trentaine de secondes, le temps de l'envoi. En cas d'échec,
+il sort de maintenance tout seul et l'étape fautive est surlignée en rouge.
+Pour relancer sans nouveau commit : **Actions → Déploiement → Run workflow**.
+
+Les sections 1, 8 et 10 (paquets à téléverser) ne servent plus qu'en
+secours, si GitHub est indisponible.

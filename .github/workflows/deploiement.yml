@@ -1,0 +1,163 @@
+# Mise en ligne automatique de escat.org.
+#
+# À chaque push sur « main » : GitHub lance les tests, compile le site
+# (dépendances PHP sans outils de développement, feuilles de style), puis
+# l'envoie sur l'hébergement par SSH et termine l'installation sur place.
+# Le serveur n'a besoin ni de Node ni de Composer : il reçoit le résultat.
+#
+# Disposition attendue sur le serveur (docs/DEPLOIEMENT.md, section 11) :
+#   DEPLOY_PUBLIC_DIR  racine du domaine : index.php, build/, assets/
+#   DEPLOY_APP_DIR     l'application : artisan, app/, vendor/, .env, storage/
+#
+# Rien n'est envoyé si un test échoue. Le .env, storage/ (images
+# téléversées, journaux), index.php et .htaccess du serveur ne sont
+# jamais touchés.
+
+name: Déploiement
+
+on:
+  push:
+    branches: [main]
+  # Bouton « Run workflow » dans l'onglet Actions, pour relancer à la main.
+  workflow_dispatch:
+
+# Un seul déploiement à la fois ; un push pendant un envoi attend son tour.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # Même version que le serveur (php -v : 8.4).
+  PHP_VERSION: '8.4'
+  NODE_VERSION: '22'
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: mbstring, intl, gd, zip, pdo_sqlite
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Dépendances
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci --no-audit --no-fund
+
+      # Les vues appellent @vite : sans manifest, les pages échouent.
+      - name: Feuilles de style
+        run: npm run build
+
+      - name: Tests
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
+
+  deploiement:
+    name: Mise en ligne
+    needs: tests
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      SSH_CMD: ssh -i ~/.ssh/deploiement -p ${{ secrets.DEPLOY_PORT }} -o BatchMode=yes
+      CIBLE: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+      APP_DIR: ${{ vars.DEPLOY_APP_DIR }}
+      PUBLIC_DIR: ${{ vars.DEPLOY_PUBLIC_DIR }}
+      PHP_BIN: ${{ vars.DEPLOY_PHP_BIN || 'php' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vérification de la configuration
+        run: |
+          manque=0
+          for nom in DEPLOY_HOST DEPLOY_PORT DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
+            [ -n "${!nom}" ] || { echo "::error::Secret $nom absent (Settings → Secrets and variables → Actions)."; manque=1; }
+          done
+          for nom in APP_DIR PUBLIC_DIR; do
+            [ -n "${!nom}" ] || { echo "::error::Variable DEPLOY_$nom absente (onglet Variables)."; manque=1; }
+          done
+          exit $manque
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: mbstring, intl, gd, zip
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Compilation
+        run: |
+          composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-progress
+          npm ci --no-audit --no-fund
+          npm run build
+          test -f public/build/manifest.json
+
+      # L'empreinte du serveur est fixée dans un secret : on refuse de parler
+      # à une machine qui ne serait pas la bonne.
+      - name: Clé SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$CLE" > ~/.ssh/deploiement
+          printf '%s\n' "$EMPREINTE" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploiement ~/.ssh/known_hosts
+        env:
+          CLE: ${{ secrets.DEPLOY_SSH_KEY }}
+          EMPREINTE: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+
+      - name: Mode maintenance
+        run: $SSH_CMD "$CIBLE" "cd '$APP_DIR' && $PHP_BIN artisan down --retry=60 || true"
+
+      # --delete reste cantonné aux dossiers listés : .env, storage/ et
+      # bootstrap/cache/ ne sont ni envoyés ni supprimés.
+      - name: Envoi de l'application
+        run: |
+          rsync -azR --delete -e "$SSH_CMD" \
+            --exclude 'bootstrap/cache/*' \
+            app bootstrap config database resources routes vendor \
+            artisan composer.json composer.lock deploy/apres-deploiement.sh \
+            "$CIBLE:$APP_DIR/"
+
+      # build/ est remplacé en entier (les noms portent une empreinte) ;
+      # assets/ est complété sans rien effacer. index.php et .htaccess,
+      # adaptés au serveur, ne partent jamais.
+      - name: Envoi des fichiers publics
+        run: |
+          rsync -az --delete -e "$SSH_CMD" public/build/ "$CIBLE:$PUBLIC_DIR/build/"
+          rsync -az --checksum -e "$SSH_CMD" public/assets/ "$CIBLE:$PUBLIC_DIR/assets/"
+          rsync -az -e "$SSH_CMD" public/favicon.ico public/robots.txt "$CIBLE:$PUBLIC_DIR/"
+
+      - name: Fin de l'installation
+        run: $SSH_CMD "$CIBLE" "cd '$APP_DIR' && PHP_BIN='$PHP_BIN' bash deploy/apres-deploiement.sh"
+
+      # Quoi qu'il arrive, le site ne reste pas en maintenance.
+      - name: Sortie de maintenance après un échec
+        if: failure()
+        run: $SSH_CMD "$CIBLE" "cd '$APP_DIR' && $PHP_BIN artisan up" || true
+
+      - name: Nettoyage de la clé
+        if: always()
+        run: rm -f ~/.ssh/deploiement
