@@ -119,6 +119,10 @@ step "Dépendances PHP (composer)"
 # --no-scripts : sur l'hébergement mutualisé, proc_open est désactivé et les
 # scripts Composer échouent ; la découverte des paquets est lancée à part.
 composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-scripts
+# La liste des paquets en cache peut nommer un paquet que composer vient de
+# retirer (ex. laravel/pail, outil de développement) : Laravel planterait au
+# démarrage. On l'efface ; package:discover la reconstruit.
+rm -f bootstrap/cache/packages.php bootstrap/cache/services.php
 "$PHP" artisan package:discover --ansi
 
 # ---------------------------------------------------------------------------
