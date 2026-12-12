@@ -319,3 +319,70 @@ Pour relancer sans nouveau commit : **Actions → Déploiement → Run workflow*
 
 Les sections 1, 8 et 10 (paquets à téléverser) ne servent plus qu'en
 secours, si GitHub est indisponible.
+
+---
+
+## 12. Mise à jour par `deploy.sh` (la voie courante)
+
+Comme pour le site d'administration : le dossier de l'application sur le
+serveur est relié au dépôt GitHub, et **une commande** le met à jour après
+chaque push sur `main`. Rien à téléverser à la main.
+
+### Une seule fois : relier `website/` au dépôt
+
+En SSH (hPanel → *Avancé* → *Accès SSH*), copiez-collez ces lignes :
+
+```bash
+cd ~/domains/escat.org/public_html/website
+tar czf ~/sauvegarde-website-$(date +%F).tgz --exclude=vendor --exclude=storage .
+git init -b main
+git remote add origin https://github.com/kouakira-wil/Site-web-v2.git
+git fetch origin main
+git reset --hard origin/main
+chmod +x deploy.sh
+./deploy.sh
+```
+
+`git reset --hard` remplace les fichiers de l'application par ceux du
+dépôt. `.env`, `storage/` et `vendor/` ne sont pas dans le dépôt : ils
+restent tels quels. La sauvegarde de la deuxième ligne permet de revenir en
+arrière si besoin.
+
+**Avant cette étape**, poussez sur `main` tout ce qui est en ligne
+aujourd'hui : ce qui n'est que sur le serveur (ou que sur le poste, pas
+encore commité) serait remplacé par la version du dépôt.
+
+Vérifiez ensuite que `https://escat.org/website/.git/config` répond bien
+**403** (interdit), comme `/website/.env`.
+
+### Au quotidien
+
+Sur le poste :
+
+```bash
+git push origin main
+```
+
+Puis en SSH :
+
+```bash
+cd ~/domains/escat.org/public_html/website && ./deploy.sh
+```
+
+Le script passe le site en maintenance, récupère le code, installe les
+dépendances (`composer`), compile les feuilles de style (`npm`, avec le
+Node de `/opt/alt`), copie `build/` et `assets/` à la racine du domaine,
+migre la base, refait les caches et rouvre le site. Chaque étape s'affiche
+en vert ; en cas d'erreur, le site rouvre tout seul et le message indique
+comment revenir à la version précédente.
+
+Options utiles :
+
+| Commande | Quand |
+|---|---|
+| `SKIP_FRONT=1 ./deploy.sh` | npm pose problème et aucun style n'a changé |
+| `NODE_DIR=/opt/alt/alt-nodejs20/root/usr/bin ./deploy.sh` | Node 22 absent du serveur |
+| `SKIP_PULL=1 ./deploy.sh` | relancer sans récupérer de nouveau code |
+
+Le déploiement par GitHub Actions (section 11) reste disponible en secours,
+à lancer à la main depuis l'onglet **Actions**.

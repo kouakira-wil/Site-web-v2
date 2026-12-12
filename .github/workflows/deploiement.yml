@@ -1,6 +1,8 @@
-# Mise en ligne automatique de escat.org.
+# Mise en ligne de escat.org depuis GitHub (secours : la voie courante est ./deploy.sh).
 #
-# À chaque push sur « main » : GitHub lance les tests, compile le site
+# Lancement à la main uniquement (Actions → Déploiement → Run workflow) :
+# la mise à jour courante se fait par ./deploy.sh sur le serveur
+# (docs/DEPLOIEMENT.md, section 12). GitHub lance les tests, compile le site
 # (dépendances PHP sans outils de développement, feuilles de style), puis
 # l'envoie sur l'hébergement par SSH et termine l'installation sur place.
 # Le serveur n'a besoin ni de Node ni de Composer : il reçoit le résultat.
@@ -16,9 +18,7 @@
 name: Déploiement
 
 on:
-  push:
-    branches: [main]
-  # Bouton « Run workflow » dans l'onglet Actions, pour relancer à la main.
+  # Bouton « Run workflow » dans l'onglet Actions.
   workflow_dispatch:
 
 # Un seul déploiement à la fois ; un push pendant un envoi attend son tour.
