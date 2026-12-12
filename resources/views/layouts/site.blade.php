@@ -122,7 +122,7 @@
     <script src="{{ asset('assets/js/vendors/isotope.pkgd.min.js') }}"></script>
     <script src="{{ asset('assets/js/vendors/image-hover-effects.js') }}"></script>
     <script src="{{ asset('assets/js/at-cursor.js') }}"></script>
-    <script src="{{ asset('assets/js/main.js') }}"></script>
+    <script src="{{ asset('assets/js/main.js') }}?v={{ @filemtime(public_path('assets/js/main.js')) }}"></script>
 
     {{-- Replaces Bootstrap's collapse plugin (accordions). --}}
     @vite('resources/js/site.js')

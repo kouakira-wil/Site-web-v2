@@ -206,17 +206,27 @@
 
             updatePlaceholderHeight();
 
+            // Sur mobile, la barre d'adresse qui apparaît/disparaît au
+            // défilement déclenche « resize » sans changer la largeur :
+            // recalculer à ce moment-là fait sauter tous les blocs.
+            let lastWidth = window.innerWidth;
             window.addEventListener('resize', () => {
+                if (window.innerWidth === lastWidth) return;
+                lastWidth = window.innerWidth;
                 updatePlaceholderHeight();
                 ScrollTrigger.refresh();
             });
         }
 
         if ($('#smooth-wrapper').length && $('#smooth-content').length) {
+            // Écrans tactiles : défilement natif, sans lissage ni parallaxe
+            // (data-speed). Le contenu transformé qui suit le doigt avec
+            // retard faisait trembler les blocs sur téléphone.
+            const touchOnly = ScrollTrigger.isTouch === 1;
             ScrollSmoother.create({
                 smooth: 1.35,
-                effects: true,
-                smoothTouch: 0.15,
+                effects: !touchOnly,
+                smoothTouch: false,
                 ignoreMobileResize: true,
             });
 
