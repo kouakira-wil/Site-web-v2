@@ -532,6 +532,21 @@ Comme pour le site d'administration : le dossier de l'application sur le
 serveur est relié au dépôt GitHub, et **une commande** le met à jour après
 chaque push sur `main`. Rien à téléverser à la main.
 
+### Une seule fois : la clé du serveur
+
+Même principe que le site d'administration : le serveur a sa propre clé
+pour lire le dépôt, `~/.ssh/github_siteweb_deploy`, appelée par le
+raccourci `github-siteweb` déclaré dans `~/.ssh/config` (celle de
+l'administration, `github-escat`, ne peut pas servir deux dépôts).
+
+1. En SSH : `cat ~/.ssh/github_siteweb_deploy.pub` et copiez la ligne
+   `ssh-ed25519 …` ;
+2. GitHub → dépôt `Site-web-v2` → **Settings** → **Deploy keys** →
+   **Add deploy key** : titre `serveur escat.org`, collez la ligne,
+   laissez *Allow write access* décoché ;
+3. vérifiez en SSH : `ssh -T git@github-siteweb` doit répondre
+   « successfully authenticated ».
+
 ### Une seule fois : relier `website/` au dépôt
 
 En SSH (hPanel → *Avancé* → *Accès SSH*), copiez-collez ces lignes :
@@ -540,7 +555,7 @@ En SSH (hPanel → *Avancé* → *Accès SSH*), copiez-collez ces lignes :
 cd ~/domains/escat.org/public_html/website
 tar czf ~/sauvegarde-website-$(date +%F).tgz --exclude=vendor --exclude=storage .
 git init -b main
-git remote add origin https://github.com/kouakira-wil/Site-web-v2.git
+git remote add origin git@github-siteweb:kouakira-wil/Site-web-v2.git
 git fetch origin main
 git reset --hard origin/main
 chmod +x deploy.sh
