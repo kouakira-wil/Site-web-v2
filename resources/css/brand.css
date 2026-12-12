@@ -3406,3 +3406,11 @@ a.at-megamenu-title-wrap:focus-visible .at-megamenu-title {
 .sd3-hero__stage {
     background: var(--escat-scene);
 }
+
+/* Pied de page : « Restons en contact » tient sur une ligne sur téléphone
+   (à 48 px il se coupait au milieu du mot « contact »). */
+@media (max-width: 575.98px) {
+    .footer-2-connect-title {
+        font-size: clamp(1.75rem, 9vw, 2.5rem);
+    }
+}
