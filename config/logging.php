@@ -73,6 +73,19 @@ return [
             'replace_placeholders' => true,
         ],
 
+        /*
+         * Entrees et tentatives d'entree, a part des erreurs de
+         * l'application : un journal d'authentification se relit, et se
+         * relit mal noye dans les traces de pile.
+         */
+        'auth' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/auth.log'),
+            'level' => 'info',
+            'days' => env('LOG_AUTH_DAYS', 90),
+            'replace_placeholders' => true,
+        ],
+
         'slack' => [
             'driver' => 'slack',
             'url' => env('LOG_SLACK_WEBHOOK_URL'),

@@ -23,3 +23,8 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /deploy/livraison
+/deploy/correctif
+/deploy/correctif.tar.gz
+/deploy/livraison.zip
+/public/storage.zip
+/graphify-out

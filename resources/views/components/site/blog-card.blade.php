@@ -1,7 +1,14 @@
 @props([
     'post',
     'fallback' => null,
-    'class' => 'lg:w-1/4 md:w-1/2 w-full news-card-item',
+    /*
+     * Le « ! » n'est pas decoratif. main.css fixe `.blog-card { width: 23% }`
+     * et se charge apres la feuille Tailwind : a specificite egale, c'est
+     * l'ordre qui tranche, et ces trois classes ne faisaient rien du tout.
+     * Quatre cartes par rangee a toutes les tailles, soit 86 px de large sur
+     * un telephone, titres tronques a « Sou... ».
+     */
+    'class' => '!w-full md:!w-1/2 lg:!w-1/4 news-card-item',
 ])
 
 {{--

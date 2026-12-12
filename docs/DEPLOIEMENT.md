@@ -95,6 +95,10 @@ php artisan key:generate --show
 > Ne reprenez pas la clé de développement : elle chiffre les sessions et les
 > cookies.
 
+Le back-office a ses propres variables — adresse, second facteur, filtre
+d'IP. Elles sont décrites à la **section 9**, à traiter avant la mise en
+ligne.
+
 Pour l'envoi des courriels (formulaire de contact), renseignez le compte
 SMTP fourni par l'hébergeur, créé dans **Email Accounts** :
 
@@ -205,9 +209,9 @@ php artisan view:cache
 ## 7. Vérifier
 
 1. La page d'accueil s'affiche, feuilles de style comprises.
-2. Le **mode sombre** se maintient d'une page à l'autre (c'est le défaut
-   corrigé récemment : il se vérifie en changeant de page après avoir
-   basculé).
+2. Le site s'affiche **en clair** même sur un poste dont le système est
+   réglé en sombre : il n'y a plus d'interrupteur de thème, et `<html>` porte
+   `data-bs-theme="light"`.
 3. Le **formulaire de contact** aboutit en **un seul envoi**, et la demande
    apparaît dans l'administration.
 4. Une image téléversée depuis l'administration s'affiche sur le site
@@ -216,10 +220,19 @@ php artisan view:cache
    Status**, puis *Force HTTPS Redirect* dans *Domains*).
 6. Une URL inexistante renvoie une page 404 du site, **pas** une trace
    d'erreur Laravel. Si vous voyez du code, `APP_DEBUG` est resté à `true`.
+7. `/admin`, `/login` et surtout **`/register` renvoient 404**. Si `/register`
+   répond, l'inscription est restée ouverte : n'importe qui peut se créer un
+   compte, et un compte créé ainsi ouvrait le back-office.
+8. `/dashboard` renvoie vers la page d'accueil, **pas** vers l'adresse du
+   back-office : sinon l'en-tête `Location` la livre au premier venu.
 
 ---
 
 ## 8. Les mises à jour suivantes
+
+> Pour une simple correction de code, ne refaites pas le paquet complet :
+> la **section 10** décrit un correctif de 250 Ko. Cette section-ci ne
+> vaut que si les dépendances ont changé.
 
 ```bash
 bash deploy/preparer-livraison.sh
@@ -243,6 +256,197 @@ suffisent.
 
 > Pensez à `php artisan down` avant et `php artisan up` après si la
 > livraison comporte des migrations.
+
+---
+
+## 9. Sécuriser le back-office
+
+Quatre protections, de la plus importante à la moins importante. Les trois
+dernières se règlent dans le `.env`.
+
+### L'inscription publique est fermée
+
+Elle ne se règle pas : elle est désactivée dans `config/fortify.php`. Elle
+était ouverte, et comme la colonne `role` valait `editor` par défaut — un
+rôle qui ouvre le back-office — **n'importe qui pouvait se créer un compte
+et entrer**. La valeur par défaut est désormais un rôle sans aucun droit.
+
+> **Avant toute chose, auditez les comptes existants.** Si le site a déjà
+> été joignable avec l'inscription ouverte, des comptes ont pu être créés.
+
+```bash
+php artisan tinker
+```
+
+```php
+// Lister les comptes
+App\Models\User::get(['id', 'email', 'role'])->each(function ($u) {
+    echo $u->id.'  '.$u->role.'  '.$u->email.PHP_EOL;
+});
+```
+
+Tout compte que vous ne reconnaissez pas est à supprimer. Les comptes
+légitimes se créent désormais à la main, dans la même console :
+
+```php
+App\Models\User::create([
+    'name' => 'Prénom Nom',
+    'email' => 'prenom@escat.cg',
+    'password' => bcrypt('un-mot-de-passe-long-et-unique'),
+    'role' => App\Models\User::ROLE_EDITOR,   // ou ROLE_ADMIN
+]);
+```
+
+### `ADMIN_REQUIRE_2FA` — le second facteur
+
+À `true`, qui est le défaut, un compte `admin` ne peut plus ouvrir le
+back-office sans avoir confirmé son application de codes à usage unique.
+**C'est la seule protection de cette liste qui tienne devant un mot de passe
+dérobé.** Les comptes `editor` ne sont pas concernés.
+
+À sa première connexion, l'administrateur est renvoyé vers son profil pour
+activer le second facteur, puis revient. Cette page de profil reste
+joignable sans second facteur, sans quoi personne ne pourrait plus entrer.
+
+### `ADMIN_PATH` — l'adresse du back-office
+
+L'administration **et** les pages de connexion vivent sous ce chemin :
+`https://www.escat.cg/<chemin>` et `https://www.escat.cg/<chemin>/login`.
+
+Ce n'est **pas** une protection. C'est ce qui épargne au formulaire de
+connexion le balayage permanent des robots qui testent `/admin`,
+`/administrator` et `/wp-admin`. Choisissez une valeur qui n'est qu'à vous :
+celle inscrite dans le dépôt a servi d'exemple et ne doit pas rester en
+production. Sans accents ni espaces.
+
+Rien d'autre n'est à changer : toutes les pages se construisent à partir de
+cette valeur.
+
+### `ADMIN_IP_ALLOWLIST` — le filtre d'adresses
+
+Liste d'adresses IP séparées par des virgules. **Laissez-la vide au premier
+déploiement** : une liste fausse vous enferme dehors, sans recours autre
+qu'un accès au serveur.
+
+Ne la renseignez qu'ensuite, et seulement si votre connexion a une adresse
+fixe. Une connexion mobile, un partage de connexion ou une box sans IP fixe
+changent d'adresse, et vous perdriez l'accès du jour au lendemain. Votre
+adresse du moment : <https://ifconfig.me>.
+
+Une adresse refusée reçoit un **404**, et non un 403 : un 403 confirmerait à
+qui tombe dessus qu'il a trouvé la bonne porte.
+
+> Derrière un proxy (Cloudflare, répartiteur de charge), l'adresse vue par
+> PHP est celle du proxy et non celle du visiteur. Il faut alors déclarer le
+> proxy comme fiable, sans quoi ce filtre bloque tout le monde ou ne filtre
+> personne.
+
+### Le journal des connexions
+
+Chaque entrée, chaque échec et chaque blocage pour excès de tentatives est
+écrit dans `storage/logs/auth.log`, à part des erreurs de l'application. Les
+mots de passe essayés n'y figurent jamais ; seuls l'adresse électronique
+visée et l'IP sont notées. Conservation : 90 jours, réglable par
+`LOG_AUTH_DAYS`.
+
+```bash
+tail -n 50 storage/logs/auth.log
+```
+
+Une rafale de « Connexion refusée » venant d'une même adresse signale un
+balayage en cours. Fortify bloque déjà cinq tentatives par minute pour un
+même couple compte / adresse, et le blocage est lui aussi journalisé.
+
+---
+
+## 10. Mettre à jour un site déjà en ligne
+
+Le paquet complet de la section 1 pèse 164 Mo, dont 128 Mo d'images du
+gabarit et 20 Mo de dépendances qui ne bougent jamais. Pour une correction
+de code, il n'y a aucune raison de le renvoyer : seuls changent les fichiers
+que PHP lit à chaque requête et les feuilles de style recompilées. Soit
+environ **250 Ko**.
+
+```bash
+bash deploy/preparer-correctif.sh
+```
+
+Le script recompile les feuilles de style, puis range le correctif dans
+`deploy/correctif.tar.gz`, **déjà disposé comme le serveur l'attend** :
+
+```
+build/      →  va à la racine du domaine, à côté de index.php
+website/    →  l'application, dans son sous-dossier
+```
+
+Si votre sous-dossier d'application ne s'appelle pas `website`, indiquez-le :
+
+```bash
+DOSSIER_APPLICATION=monapp bash deploy/preparer-correctif.sh
+```
+
+### Sur le serveur
+
+Téléversez le seul fichier `correctif.tar.gz` à la racine du domaine — celle
+qui contient `index.php` — puis, en SSH, depuis cette même racine :
+
+```bash
+tar -xzf correctif.tar.gz && rm correctif.tar.gz
+```
+
+```bash
+cd website && php artisan migrate --force
+```
+
+```bash
+php artisan config:clear && php artisan cache:clear && php artisan view:clear
+```
+
+```bash
+php artisan config:cache && php artisan route:cache
+```
+
+### Les quatre pièges
+
+**`view:clear` n'est pas facultatif.** Laravel garde les gabarits Blade
+compilés dans `storage/framework/views`. Sans ce vidage, vous téléversez de
+nouvelles vues et le site continue de servir les anciennes — en silence.
+C'est la première chose à vérifier quand « rien n'a changé ».
+
+**`config:cache` fige le `.env`.** Si vous avez modifié une variable, elle ne
+prend effet qu'après l'avoir relancé. Et inversement : relancer `config:cache`
+avec un `.env` incomplet fige les valeurs manquantes. Vérifiez en particulier
+que `ADMIN_PATH` y figure — sans lui, l'adresse du back-office retombe sur la
+valeur de repli inscrite dans le dépôt, qui n'est un secret pour personne.
+
+**Les anciennes feuilles de style restent.** Vite nomme ses fichiers avec une
+empreinte (`brand-BXJ3s1ks.css`), donc les anciens s'accumulent dans `build/`
+sans gêner — `manifest.json` ne pointe que vers les nouveaux. Pour faire le
+ménage, supprimez `build/` avant de déballer plutôt qu'après.
+
+**Le navigateur garde l'ancienne version.** Les noms sont empreintés, donc un
+rechargement normal suffit en principe ; en cas de doute, **Ctrl+F5**.
+
+### Ce qui n'est jamais dans le correctif
+
+| | Pourquoi |
+|---|---|
+| `.env` | propre au serveur ; il s'édite sur place |
+| `vendor/` | ne change que si `composer.lock` change — voir ci-dessous |
+| `storage/` | les images téléversées et les journaux appartiennent au serveur |
+| `public/assets/` | les images du gabarit, 128 Mo, fixes |
+| `public/storage` | c'est un lien, il se recrée avec `storage:link` |
+
+### Quand le correctif ne suffit pas
+
+Si `composer.lock` ou `package.json` ont changé, les dépendances aussi :
+reprenez le paquet complet de la section 1. Pour le savoir :
+
+```bash
+git diff --stat HEAD~1 -- composer.lock package-lock.json
+```
+
+Une sortie vide veut dire que le correctif suffit.
 
 ---
 

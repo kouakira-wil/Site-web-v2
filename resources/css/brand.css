@@ -22,15 +22,10 @@
      * Ce fichier peignait chaque bloc avec sa propre valeur littérale, et
      * s'appuyait ailleurs sur `--sd3-ink` / `--sd3-line`, que le gabarit ne
      * définit que dans `.sd3-page` : hors de cette page, c'était la valeur
-     * de repli qui s'appliquait, dans les deux thèmes. Le mode sombre
-     * n'atteignait donc presque rien de ce qui a été ajouté ici.
+     * de repli qui s'appliquait.
      *
-     * Un seul jeu de noms, deux jeux de valeurs : les règles ci-dessous ne
-     * parlent plus que de rôles (titre, texte, bordure, surface), et le bloc
-     * [data-bs-theme=dark] plus bas en donne la version sombre.
-     *
-     * Les teintes claires sont reprises telles quelles : le rendu en mode
-     * clair est inchangé, au pixel près.
+     * Un seul jeu de noms : les règles ci-dessous ne parlent plus que de
+     * rôles (titre, texte, bordure, surface).
      */
 
     /* Surfaces */
@@ -54,10 +49,7 @@
     --escat-texte-discret: #5b5f66;
     --escat-texte-tenu: #8a9099;
 
-    /*
-     * Bleu de marque en texte. Sur un fond presque noir, #2646D0 ne monte
-     * qu'à 2,67:1 ; il reste parfait en aplat, d'où deux noms distincts.
-     */
+    /* Bleu de marque employé en texte, et non en aplat. */
     --escat-accent-texte: var(--escat-brand);
 
     /* États */
@@ -78,76 +70,6 @@
     --escat-ombre-posee: 0 2px 4px rgba(12, 13, 16, 0.04), 0 8px 24px rgba(12, 13, 16, 0.06);
     --escat-ombre-survol: 0 4px 8px rgba(12, 13, 16, 0.06), 0 16px 40px rgba(12, 13, 16, 0.10);
     --escat-ombre-flottante: 0 20px 48px rgba(12, 13, 16, 0.14);
-}
-
-/*
- * Mode sombre.
- *
- * L'interrupteur du gabarit pose data-bs-theme="dark" sur <html>. Il ne
- * rebranchait que les jetons --at-* de main.css ; tout ce que ce fichier
- * ajoute restait en clair. Les mêmes noms, d'autres valeurs.
- *
- * Les surfaces s'éclaircissent au lieu de s'assombrir : sur un fond de page
- * à #0C0C0C, une carte plus sombre que la page disparaît.
- */
-[data-bs-theme=dark] {
-    /*
-     * Champs de saisie, barres de défilement et menus natifs suivent le
-     * thème au lieu de rester blancs.
-     */
-    color-scheme: dark;
-
-    --escat-carte: #15171c;
-    --escat-surface: #15171c;
-    --escat-surface-douce: #101217;
-    --escat-surface-creuse: #1c1f26;
-    --escat-panneau: #1c1f26;
-    --escat-scene: #0f1115;
-
-    --escat-bordure: #2b303a;
-    --escat-bordure-tenue: #23272f;
-    --escat-bordure-forte: #353b46;
-
-    --escat-titre: #eef0f3;
-    --escat-titre-fort: #f7f8fa;
-    --escat-texte: #d6dae1;
-    --escat-texte-doux: #b8bec8;
-    --escat-texte-discret: #a3aab5;
-    --escat-texte-tenu: #878f9c;
-
-    --escat-accent-texte: #8ea4ff;
-
-    /*
-     * Deux tons du gabarit n'ont pas suivi l'inversion.
-     *
-     * L'échelle claire va du plus pàle au plus foncé : 300 #B7B7B7,
-     * 500 #585959, 700 #303030. En sombre elle doit s'inverser, et c'est le
-     * cas pour 500 (#B3B3B3) et 800/900/950. Mais 300 (#404040) et 700
-     * (#535353) sont restés sombres : or main.css s'en sert surtout comme
-     * couleurs de texte, 39 règles pour 700 et 31 pour 300. D'où des
-     * paragraphes à 2,4:1 sur le fond de page, dans les questions
-     * fréquentes comme dans les fiches filière.
-     *
-     * On remet les deux dans l'ordre de l'échelle : 700 plus clair que 500,
-     * 300 plus terne. Les rares emplois en fond ou en filet suivent, et s'en
-     * trouvent plus lisibles eux aussi.
-     */
-    --at-neutral-700: #d4d4d4;
-    --at-neutral-300: #8a8a8a;
-
-    --escat-erreur: #f08d84;
-    --escat-erreur-forte: #f08d84;
-    --escat-erreur-texte: #f5b3ac;
-    --escat-succes: #74d6c3;
-    --escat-succes-fond: rgba(10, 108, 94, 0.22);
-
-    /*
-     * Les ombres portent sur un fond clair : sur fond sombre elles ne se
-     * voient pas. Le relief passe par un liseré clair.
-     */
-    --escat-ombre-posee: 0 0 0 1px rgba(255, 255, 255, 0.06);
-    --escat-ombre-survol: 0 0 0 1px rgba(255, 255, 255, 0.12);
-    --escat-ombre-flottante: 0 20px 48px rgba(0, 0, 0, 0.55);
 }
 
 
@@ -553,11 +475,20 @@
     border-bottom: 1px solid var(--escat-bordure-forte);
 }
 
+/*
+ * Dans #smooth-content, l'en-tête garde la place qu'il avait hors du
+ * wrapper : posé en haut, par-dessus le début de <main>, sans le pousser.
+ */
+#smooth-content > .header-solid {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
 /* Sur fond clair, l'encre remplace le blanc. */
 .header-solid .at-main-menu nav ul li > a,
 .header-solid .at-header-search-btn,
-.header-solid .at-menu-bar,
-.header-solid .dark-light-mode {
+.header-solid .at-menu-bar {
     color: var(--escat-titre);
 }
 
@@ -895,6 +826,103 @@
  */
 .sd3-hero__line--accent {
     color: var(--escat-accent-texte);
+}
+
+/*
+ * Le pôle, sur les fiches filières.
+ *
+ * Les deux lignes du titre vivent dans le même `h1` et partageaient donc la
+ * même taille : « Pôle Technologie » s'affichait aussi gros que « Réseaux et
+ * Télécommunications », comme s'il s'agissait d'un second intitulé. C'est un
+ * classement, pas un nom : il passe au second rang.
+ *
+ * `max()` plutôt qu'une valeur fixe : le rapport de 0,45 suit le titre à
+ * toutes les largeurs, et le plancher de 20 px le garde lisible sur un
+ * téléphone, où le titre lui-même ne fait que 31 px.
+ *
+ * L'interlettrage et l'interligne du titre sont ceux d'un très grand corps
+ * (-0,05em et 0,92) ; à cette taille ils tassent le texte, on les desserre.
+ */
+.sd3-hero__line--pole {
+    font-size: max(20px, 0.45em);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-top: 0.35em;
+}
+
+/*
+ * Titre des bandeaux de page, sur mobile et tablette.
+ *
+ * main.css le descend à `clamp(48px, 16vw, 72px)` sous 767 px. Sur un
+ * téléphone de 390, cela fait 62 px pour 350 px disponibles : « Réseaux et
+ * Télécommunications » réclame alors 532 px. Et comme `.sd3-hero__line`
+ * porte `overflow: hidden` — indispensable à l'animation de révélation — le
+ * texte n'est pas seulement à l'étroit, il est tranché net. La seconde
+ * ligne, celle qui porte le bleu de marque, partait hors cadre au milieu
+ * d'un mot.
+ *
+ * Le défaut ne se voyait pas sur les pages aux mots courts (« Admission »,
+ * « Nos filières ») ; il touchait presque toutes les fiches filières, où
+ * treize lettres suffisent à déborder.
+ *
+ * La plage va jusqu'à 991 px : entre 768 et 991, le gabarit repasse à sa
+ * règle de base, `clamp(56px, 12vw, 128px)`, soit 92 px à 768 — pire encore.
+ */
+@media (max-width: 991px) {
+    .sd3-hero__title {
+        font-size: clamp(30px, 8vw, 54px);
+    }
+}
+
+/*
+ * Paliers de taille selon la longueur du titre, sur les fiches filières.
+ *
+ * Le gabarit donne la même taille à tous les titres. « Gestion Commerciale »
+ * (19 caractères) respire à 128 px ; « Électromécanique et Maintenance
+ * Industrielle » (44) court jusqu'au bord droit et comprime l'accroche en
+ * bas de bandeau. Rien ne débordait — c'est l'équilibre de la page qui
+ * cassait.
+ *
+ * Le palier est calculé dans le gabarit, où la longueur est connue. Deux
+ * seuils suffisent à couvrir les seize filières, et toute filière ajoutée
+ * plus tard tombe d'elle-même dans le bon palier.
+ *
+ * Ces règles suivent le bloc @media ci-dessus et l'emportent donc à toutes
+ * les largeurs : leurs propres `clamp` prennent en charge le téléphone.
+ */
+
+/* 23 à 32 caractères — « Réseaux et Télécommunications », « Gestion des
+   Ressources Humaines ». */
+.sd3-hero__title--moyen {
+    font-size: clamp(28px, 6.8vw, 96px);
+}
+
+/* 33 caractères et plus — « Électromécanique et Maintenance Industrielle ». */
+.sd3-hero__title--long {
+    font-size: clamp(26px, 5.8vw, 80px);
+}
+
+/*
+ * Filet de sécurité : un mot plus long que la ligne se coupe au lieu de
+ * déborder. Les intitulés viennent du back-office, aucune taille ne les
+ * garantit tous.
+ */
+.sd3-hero__title,
+.sd3-hero__line,
+.sd3-hero__line-inner {
+    overflow-wrap: break-word;
+}
+
+/*
+ * Fil d'Ariane. C'est une rangée flex, et un élément flex ne descend pas
+ * sous la largeur de son contenu tant que `min-width` vaut `auto` : le nom
+ * de la page en cours, long, sortait du cadre plutôt que de passer à la
+ * ligne.
+ */
+.sd3-crumb,
+.sd3-crumb > * {
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 
 /*
@@ -1755,17 +1783,6 @@
     color: var(--escat-titre);
 }
 
-/* Filet reliant une étape à la suivante. */
-.vision-etape:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    left: 23px;
-    top: 68px;
-    bottom: -4px;
-    width: 1px;
-    background: var(--escat-bordure-forte);
-}
-
 .vision-etape__icone {
     position: relative;
     z-index: 1;
@@ -2337,11 +2354,56 @@
     }
 }
 
+/*
+ * main.css pose `margin: 3rem 0.30rem` sur chaque carte. Les marges
+ * horizontales débordent la rangée : quatre cartes à 25 % plus leurs marges
+ * ne tiennent plus sur une ligne, et la quatrième passait seule à la
+ * suivante. C'est d'ailleurs pourquoi le gabarit écrivait `width: 23%`.
+ * L'écart entre colonnes vient déjà du `px-3` de la rangée.
+ */
+.news-card-item {
+    margin-left: 0;
+    margin-right: 0;
+}
+
 .blog-card__img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+}
+
+/*
+ * Accueil, « Actualités et événements » : la vignette sur petit écran.
+ *
+ * En dessous de 992 px, la carte occupe toute la largeur et se réduit à ce
+ * qui se lit d'un coup d'œil : l'image et le titre. La date passe à la
+ * trappe — elle figure sur l'article, et empilée sous un titre déjà court
+ * elle allongeait chaque carte pour rien.
+ *
+ * La proportion passe de 4/3 à 16/9 : en pleine largeur, une image 4/3 fait
+ * 292 px de haut sur un téléphone de 390, et deux cartes ne tiennent plus à
+ * l'écran. Le 16/9 en laisse voir trois.
+ *
+ * `margin: 0` annule les 3 rem que main.css pose sur `.news-card-item` :
+ * l'écart entre deux cartes vient du `gap-y-6` de la rangée.
+ */
+@media (max-width: 991.98px) {
+    .blog-card--vignette {
+        margin: 0;
+    }
+
+    .blog-card--vignette .blog-card__thumb {
+        aspect-ratio: 16 / 9;
+    }
+
+    .blog-card--vignette .blog-card__meta {
+        display: none;
+    }
+
+    .blog-card--vignette .blog-card__content {
+        padding: 16px 18px 20px;
+    }
 }
 
 .blog-card__content {
@@ -3334,99 +3396,13 @@ a.at-megamenu-title-wrap:focus-visible .at-megamenu-title {
 }
 
 
-/* =========================================================================
-   Mode sombre : les règles que les jetons ne couvrent pas.
-   ========================================================================= */
-
 /*
  * Bandeau de tête des pages intérieures.
  *
- * Le gabarit le peint avec `--sd3-ink`, qui sert aussi d'encre aux titres.
- * En mode sombre cette encre passe au blanc cassé : le bandeau devenait
- * blanc, et son titre, blanc lui aussi, disparaissait. La scène a désormais
- * son propre jeton, sombre dans les deux thèmes.
+ * Le gabarit le peint avec `--sd3-ink`, qui sert aussi d'encre aux titres :
+ * une seule valeur pour le fond du bandeau et pour le texte posé dessus. La
+ * scène a désormais son propre jeton, de même teinte mais indépendant.
  */
 .sd3-hero__stage {
     background: var(--escat-scene);
-}
-
-/*
- * Logo de l'en-tête.
- *
- * main.css retourne l'image en mode sombre (`filter: invert(1)`), ce qui
- * convient à un logotype noir d'une seule teinte. Celui de l'école est en
- * quatre couleurs : l'inversion rendait le bleu orange, le vert magenta et
- * le rouge cyan. On garde les couleurs justes et on pose le logo sur une
- * plaque claire, sans quoi le « ES », noir, se perdrait sur le fond.
- */
-[data-bs-theme=dark] .at-header-logo img,
-[data-bs-theme=dark] .at-offcanvas-logo img,
-[data-bs-theme=dark] .page-loader-logo img {
-    filter: none;
-    background: #ffffff;
-    padding: 6px 10px;
-    border-radius: 6px;
-}
-
-/*
- * Logos des partenaires (bandeau de l'accueil et de la page « L'école »).
- *
- * Le gabarit les retourne lui aussi, par `.dark-mode-invert`. Ce sont des
- * images en couleurs sur fond blanc opaque : l'inversion rendait l'orange
- * bleu, le rose vert, et cernait chaque logo d'un cadre noir. On garde les
- * couleurs des marques et on pose chacune sur une plaque blanche, qui
- * prolonge le fond déjà contenu dans l'image au lieu de le trancher.
- */
-/* Sur l'accueil, le gabarit porte le filtre sur le conteneur : le lever sur
-   l'image seule ne servirait à rien, un filtre de parent teinte tout. */
-[data-bs-theme=dark] .brand-item.dark-mode-invert {
-    filter: none;
-}
-
-[data-bs-theme=dark] .at-brand-scroll .brand-logo-slide img,
-[data-bs-theme=dark] .brand-item.dark-mode-invert img {
-    filter: none;
-    background: #ffffff;
-    padding: 4px 8px;
-    border-radius: 6px;
-}
-
-/*
- * Pilules de filtre actives (« Toutes les filières », rubriques du journal).
- * Le gabarit y pose `--at-neutral-0` en couleur de texte : en mode sombre,
- * ce jeton devient le fond de page, soit du presque noir sur l'aplat bleu.
- */
-[data-bs-theme=dark] .at-btn.active,
-[data-bs-theme=dark] .at-btn.filter-btn.active {
-    color: #ffffff;
-}
-
-/*
- * Champs de saisie : le remplissage automatique de Chrome impose son propre
- * fond clair par `-webkit-autofill`, que seule une ombre interne recouvre.
- */
-[data-bs-theme=dark] input:-webkit-autofill,
-[data-bs-theme=dark] textarea:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 1000px var(--escat-surface-creuse) inset;
-    -webkit-text-fill-color: var(--escat-titre);
-}
-
-/*
- * Date et rubrique des cartes d'actualité. main.css les fixe à #585959,
- * une valeur littérale que le thème ne rebranche pas : sur la carte sombre
- * elles tombaient à 2,5:1.
- */
-[data-bs-theme=dark] .blog-card__meta-text {
-    color: var(--escat-texte-doux);
-}
-
-/*
- * Préchargeur : dix volets qui se rétractent.
- *
- * main.css les peint en #f3f0f0, une valeur littérale. En mode sombre, la
- * page s'ouvrait donc sur un écran presque blanc avant de basculer au noir
- * — le contraire de ce qu'un préchargeur doit faire.
- */
-[data-bs-theme=dark] .bar {
-    background: var(--escat-surface-creuse);
 }

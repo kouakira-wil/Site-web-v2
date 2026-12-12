@@ -54,8 +54,14 @@
                         --}}
                         <div class="!items-stretch flex flex-wrap -mx-3 [&>*]:px-3 gap-y-6">
                             @forelse ($recentPosts as $post)
+                                {{--
+                                    Sur mobile et tablette, la vignette passe
+                                    en pleine largeur et se reduit a l'image
+                                    et au titre : voir `.blog-card--vignette`.
+                                --}}
                                 <x-site.blog-card
                                     :post="$post"
+                                    class="!w-full lg:!w-1/4 news-card-item blog-card--vignette"
                                     :fallback="asset('assets/imgs/pages/'.$replis[$loop->index % count($replis)])"
                                 />
                             @empty

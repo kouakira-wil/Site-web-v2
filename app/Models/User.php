@@ -18,6 +18,16 @@ class User extends Authenticatable
 
     public const ROLE_EDITOR = 'editor';
 
+    /**
+     * Rôle sans aucun droit, et valeur par défaut de la colonne.
+     *
+     * Les deux rôles ci-dessus ouvrent tous deux le back-office. Tant que
+     * `editor` servait de valeur par défaut, un compte créé sans rôle choisi
+     * naissait rédacteur : il faut un troisième rôle pour que l'oubli soit
+     * sans conséquence.
+     */
+    public const ROLE_NONE = 'none';
+
     use HasApiTokens;
 
     /** @use HasFactory<UserFactory> */

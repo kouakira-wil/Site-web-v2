@@ -1,31 +1,9 @@
 <!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-
-    {{--
-        Thème clair/sombre, appliqué avant le premier rendu.
-
-        Le gabarit écrivait data-bs-theme="light" en dur sur <html>, et
-        color-modes.js fait primer cet attribut sur le choix enregistré : le
-        mode sombre était donc perdu dès le changement de page. Le lire ici
-        évite au passage le flash clair avant que le script du bas ne tourne.
-    --}}
-    <script>
-        (function () {
-            var choix = null;
-
-            try { choix = localStorage.getItem('theme'); } catch (e) { }
-
-            if (choix !== 'dark' && choix !== 'light') {
-                choix = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            }
-
-            document.documentElement.setAttribute('data-bs-theme', choix);
-        })();
-    </script>
 
     <title>@yield('title', config('app.name'))</title>
     <meta name="description" content="@yield('meta_description', 'Studio de création : identité visuelle, sites web et direction artistique.')">
@@ -84,13 +62,6 @@
 
     @include('site.partials.search-form')
 
-    {{-- The home page and the inner pages use different header variants. --}}
-    @hasSection('header')
-        @yield('header')
-    @else
-        @include('site.partials.header')
-    @endif
-
     @include('site.partials.sticky-menu')
     @include('site.partials.offcanvas')
     @include('site.partials.offcanvas-2')
@@ -104,6 +75,17 @@
             (for example `team2-page`).
         --}}
         <div id="smooth-content" class="@yield('smooth_class')">
+            {{--
+                L'en-tête vit dans le contenu lissé : hors de #smooth-wrapper,
+                il défilait au rythme natif pendant que ScrollSmoother lissait
+                la page, et les deux se décollaient (surtout au doigt).
+            --}}
+            @hasSection('header')
+                @yield('header')
+            @else
+                @include('site.partials.header')
+            @endif
+
             <main class="@yield('main_class', 'bg-neutral-0')">
                 @yield('content')
             </main>
@@ -125,7 +107,6 @@
     @include('site.partials.back-to-top')
 
     {{-- Libs JS, minus bootstrap.min.js. GSAP and ScrollSmoother ship inside plugin.js. --}}
-    <script src="{{ asset('assets/js/vendors/color-modes.js') }}"></script>
     <script src="{{ asset('assets/js/vendors/jquery-3.7.1.min.js') }}"></script>
     <script src="{{ asset('assets/js/vendors/plugin.js') }}"></script>
     <script src="{{ asset('assets/js/vendors/swiper-bundle.min.js') }}"></script>

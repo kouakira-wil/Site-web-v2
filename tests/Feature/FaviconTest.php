@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -26,7 +27,7 @@ class FaviconTest extends TestCase
         return ['onglet' => [32], 'apple' => [180], 'android' => [192]];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('taillesDeclarees')]
+    #[DataProvider('taillesDeclarees')]
     public function test_each_declared_size_exists_on_disk(int $taille): void
     {
         $fichier = public_path("assets/imgs/template/logo/favicon-{$taille}.png");
@@ -49,7 +50,7 @@ class FaviconTest extends TestCase
 
     public function test_the_back_office_declares_it_too(): void
     {
-        $contenu = $this->get('/login')->assertOk()->getContent();
+        $contenu = $this->get(route('login'))->assertOk()->getContent();
 
         $this->assertStringContainsString('favicon-32.png', $contenu);
     }

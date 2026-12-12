@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -32,7 +33,7 @@ class PreloaderTest extends TestCase
         ];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('pagesPubliques')]
+    #[DataProvider('pagesPubliques')]
     public function test_every_public_page_carries_the_preloader(string $url): void
     {
         $this->assertStringContainsString('data-prechargeur', $this->get($url)->assertOk()->getContent());
@@ -101,7 +102,7 @@ class PreloaderTest extends TestCase
     {
         // Le tableau de bord a sa propre mise en page ; un voile du site public
         // y resterait pour toujours, faute de script pour l'effacer.
-        $contenu = $this->get('/login')->assertOk()->getContent();
+        $contenu = $this->get(route('login'))->assertOk()->getContent();
 
         $this->assertStringNotContainsString('data-prechargeur', $contenu);
     }

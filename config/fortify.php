@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\BackOffice;
 use Laravel\Fortify\Features;
 
 return [
@@ -73,7 +74,7 @@ return [
     |
     */
 
-    'home' => '/dashboard',
+    'home' => '/'.BackOffice::chemin(),
 
     /*
     |--------------------------------------------------------------------------
@@ -86,7 +87,7 @@ return [
     |
     */
 
-    'prefix' => '',
+    'prefix' => BackOffice::chemin(),
 
     'domain' => null,
 
@@ -162,7 +163,9 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // Pas d'inscription publique : les comptes du back-office sont creees
+        // a la main. Activee, cette ligne ouvrait /register a tout venant.
+        // Features::registration(),
         Features::resetPasswords(),
         // Features::emailVerification(),
         Features::updateProfileInformation(),

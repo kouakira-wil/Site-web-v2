@@ -1,3 +1,19 @@
+@php
+    /*
+     * Le bandeau donne au titre la meme taille quel que soit son nombre de
+     * caracteres : « Gestion Commerciale » respire a 128 px, « Electromecanique
+     * et Maintenance Industrielle » court jusqu'au bord et ecrase l'accroche.
+     * On range donc le titre dans un palier, et le CSS en tire la taille.
+     */
+    $longueurDuTitre = mb_strlen((string) $project->title);
+
+    $palierDuTitre = match (true) {
+        $longueurDuTitre >= 33 => ' sd3-hero__title--long',
+        $longueurDuTitre >= 23 => ' sd3-hero__title--moyen',
+        default => '',
+    };
+@endphp
+
 <section class="sd3-hero !overflow-hidden" data-sd3-hero>
                     <div class="sd3-hero__stage">
                         <div class="sd3-hero__media" data-sd3-hero-media>
@@ -18,9 +34,11 @@
 
                             <div class="sd3-hero__core">
                                 <p class="sd3-hero__kicker at_fade_anim" data-fade-from="bottom" data-delay=".1">Filière</p>
-                                <h1 class="sd3-hero__title">
+                                <h1 class="sd3-hero__title{{ $palierDuTitre }}">
                                     <span class="sd3-hero__line" data-sd3-title-line>{{ $project->title }}</span>
-                                    <span class="sd3-hero__line sd3-hero__line--accent" data-sd3-title-line>{{ $project->category?->name }}</span>
+                                    {{-- Le pôle n'est pas la suite du titre mais son classement :
+                                         il porte son propre modificateur, qui le réduit. --}}
+                                    <span class="sd3-hero__line sd3-hero__line--accent sd3-hero__line--pole" data-sd3-title-line>{{ $project->category?->name }}</span>
                                 </h1>
                                 <div class="sd3-hero__bar">
                                     <p class="sd3-hero__lead at_fade_anim" data-fade-from="bottom" data-delay=".2">
