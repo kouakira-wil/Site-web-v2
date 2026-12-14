@@ -8,7 +8,7 @@
 <div class="mg-portfolio-item anim-zoomin-wrap mb-55 {{ $class }}" data-category="{{ $filiere->category?->slug }}">
     <div class="mg-portfolio-thumb anim-zoomin not-hide-cursor">
         <a class="cursor-hide" href="{{ route('projects.show', $filiere) }}">
-            <img data-speed=".8" class="!w-full"
+            <img loading="lazy" decoding="async" data-speed=".8" class="!w-full"
                  src="{{ $filiere->coverUrl() ?? $fallback }}"
                  alt="Filière {{ $filiere->title }}" />
         </a>

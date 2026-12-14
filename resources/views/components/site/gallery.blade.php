@@ -41,7 +41,7 @@
                        class="popup-image post-gallery__frame"
                        @if ($legende) title="{{ $legende }}" @endif
                        aria-label="Agrandir : {{ $legende ?? 'image '.$loop->iteration.' sur '.$total }}">
-                        <img src="{{ $image->url() }}"
+                        <img loading="lazy" decoding="async" src="{{ $image->url() }}"
                              alt="{{ $legende ?? '' }}"
                              loading="lazy"
                              decoding="async">

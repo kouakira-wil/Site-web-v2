@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Http\Middleware\CachePublicPage;
 use App\Models\ContactMessage;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
@@ -122,6 +123,8 @@ class ContactPageTest extends TestCase
         $this->assertStringNotContainsString('Instagram', $this->bloc());
 
         config(['social.instagram' => 'https://www.instagram.com/escat/']);
+        // En production, un réglage change avec un déploiement, qui vide le cache des pages.
+        CachePublicPage::invalidate();
 
         $this->assertStringContainsString('https://www.instagram.com/escat/', $this->bloc());
     }

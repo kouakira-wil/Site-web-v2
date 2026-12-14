@@ -11,6 +11,7 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\TeamController;
+use App\Http\Middleware\CachePublicPage;
 use App\Livewire\Admin\AdminSearch;
 use App\Livewire\Admin\Dashboard;
 use App\Livewire\Admin\Messages\MessageIndex;
@@ -33,33 +34,39 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/', HomeController::class)->name('home');
-
-Route::get('/l-ecole', AboutController::class)->name('about');
-
-Route::get('/filieres', [ProjectController::class, 'index'])->name('projects.index');
 /*
- * Une page par cycle : /filieres/cap, /filieres/cycle-licence...
- * Le pluriel est déjà pris par la liste complète, le singulier par la fiche.
+ * Pages publiques en lecture : HTML gardé en cache (CachePublicPage),
+ * refait dès qu'un contenu change dans le back-office.
  */
-Route::get('/filieres/{cycle:slug}', [ProjectController::class, 'cycle'])->name('projects.cycle');
+Route::middleware(CachePublicPage::class)->group(function (): void {
+    Route::get('/', HomeController::class)->name('home');
 
-Route::get('/filiere/{project:slug}', [ProjectController::class, 'show'])->name('projects.show');
+    Route::get('/l-ecole', AboutController::class)->name('about');
 
-Route::get('/journal', [PostController::class, 'index'])->name('posts.index');
-Route::get('/journal/{post:slug}', [PostController::class, 'show'])->name('posts.show');
+    Route::get('/filieres', [ProjectController::class, 'index'])->name('projects.index');
+    /*
+     * Une page par cycle : /filieres/cap, /filieres/cycle-licence...
+     * Le pluriel est déjà pris par la liste complète, le singulier par la fiche.
+     */
+    Route::get('/filieres/{cycle:slug}', [ProjectController::class, 'cycle'])->name('projects.cycle');
 
-Route::get('/admission', AdmissionController::class)->name('admission');
+    Route::get('/filiere/{project:slug}', [ProjectController::class, 'show'])->name('projects.show');
 
-/*
- * La page Équipe a cédé sa place à Admission. La redirection permanente garde
- * les liens déjà partagés : les fiches des membres, elles, restent en ligne,
- * la recherche y renvoie encore.
- */
-Route::permanentRedirect('/equipe', '/admission')->name('team');
-Route::get('/equipe/{member:slug}', [TeamController::class, 'show'])->name('team.show');
+    Route::get('/journal', [PostController::class, 'index'])->name('posts.index');
+    Route::get('/journal/{post:slug}', [PostController::class, 'show'])->name('posts.show');
 
-Route::get('/contact', [ContactController::class, 'show'])->name('contact');
+    Route::get('/admission', AdmissionController::class)->name('admission');
+
+    /*
+     * La page Équipe a cédé sa place à Admission. La redirection permanente garde
+     * les liens déjà partagés : les fiches des membres, elles, restent en ligne,
+     * la recherche y renvoie encore.
+     */
+    Route::permanentRedirect('/equipe', '/admission')->name('team');
+    Route::get('/equipe/{member:slug}', [TeamController::class, 'show'])->name('team.show');
+
+    Route::get('/contact', [ContactController::class, 'show'])->name('contact');
+});
 
 Route::get('/recherche', SearchController::class)->name('search');
 Route::post('/contact', [ContactController::class, 'store'])

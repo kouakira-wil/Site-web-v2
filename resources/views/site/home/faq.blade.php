@@ -21,7 +21,7 @@
                             <div class="w-full lg:w-5/12">
                                 <div class="alt-faq-title-wrap mb-40">
                                     <div class="!rounded-2xl !overflow-hidden anim-zoomin">
-                                        <img src="{{ $s->imageUrl() ?? asset('assets/imgs/pages/img-21.jpg') }}" data-speed=".8" class="!w-full" alt="ESCAT">
+                                        <img loading="lazy" decoding="async" src="{{ $s->imageUrl() ?? asset('assets/imgs/pages/img-21.jpg') }}" data-speed=".8" class="!w-full" alt="ESCAT">
                                     </div>
 
                                     @if ($carte)

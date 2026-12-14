@@ -7,7 +7,7 @@
 <div class="team-card">
     <div class="team-card-image">
         <div class="anim-zoomin">
-            <img src="{{ $member->photoUrl() ?? $fallback }}"
+            <img loading="lazy" decoding="async" src="{{ $member->photoUrl() ?? $fallback }}"
                  alt="Portrait de {{ $member->name }}" class="img-cover" loading="lazy" decoding="async">
         </div>
     </div>

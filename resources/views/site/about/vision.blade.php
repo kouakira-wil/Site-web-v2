@@ -23,12 +23,12 @@
                 @if ($vision->imageUrl() || $vision->secondaryImageUrl())
                 <div class="vision-collage">
                     @if ($vision->imageUrl())
-                        <img class="vision-collage__haute" src="{{ $vision->imageUrl() }}"
+                        <img loading="lazy" decoding="async" class="vision-collage__haute" src="{{ $vision->imageUrl() }}"
                              alt="" width="700" height="700" loading="lazy" decoding="async">
                     @endif
 
                     @if ($vision->secondaryImageUrl())
-                        <img class="vision-collage__basse" src="{{ $vision->secondaryImageUrl() }}"
+                        <img loading="lazy" decoding="async" class="vision-collage__basse" src="{{ $vision->secondaryImageUrl() }}"
                              alt="" width="800" height="800" loading="lazy" decoding="async">
                     @endif
                 </div>

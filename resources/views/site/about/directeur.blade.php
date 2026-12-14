@@ -15,7 +15,7 @@
     <section class="directeur-area" aria-labelledby="titre-directeur">
         <div class="directeur-scene @if ($mot->imageUrl()) directeur-scene--photo @endif">
             @if ($mot->imageUrl())
-                <img class="directeur-scene__fond" src="{{ $mot->imageUrl() }}" alt=""
+                <img loading="lazy" decoding="async" class="directeur-scene__fond" src="{{ $mot->imageUrl() }}" alt=""
                      width="1800" height="900" loading="lazy" decoding="async">
             @endif
 

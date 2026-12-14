@@ -22,7 +22,7 @@
             <div class="pourquoi-grid">
                 @if ($s->imageUrl())
                     <div class="pourquoi-media pourquoi-media--gauche">
-                        <img src="{{ $s->imageUrl() }}" alt="" width="800" height="1000"
+                        <img loading="lazy" decoding="async" src="{{ $s->imageUrl() }}" alt="" width="800" height="1000"
                              loading="lazy" decoding="async">
                     </div>
                 @endif
@@ -81,7 +81,7 @@
 
                 @if ($s->secondaryImageUrl())
                     <div class="pourquoi-media pourquoi-media--droite">
-                        <img src="{{ $s->secondaryImageUrl() }}" alt="" width="800" height="1200"
+                        <img loading="lazy" decoding="async" src="{{ $s->secondaryImageUrl() }}" alt="" width="800" height="1200"
                              loading="lazy" decoding="async">
                     </div>
                 @endif

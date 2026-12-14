@@ -12,7 +12,7 @@
     <section class="mission-split" aria-labelledby="titre-mission">
         @if ($mission->imageUrl())
             <div class="mission-split__media">
-                <img src="{{ $mission->imageUrl() }}" alt="" width="1200" height="1000"
+                <img loading="lazy" decoding="async" src="{{ $mission->imageUrl() }}" alt="" width="1200" height="1000"
                      loading="lazy" decoding="async">
             </div>
         @endif

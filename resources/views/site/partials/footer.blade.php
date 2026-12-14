@@ -5,7 +5,7 @@
                         <div class="flex flex-wrap -mx-6 [&>*]:px-6 gap-y-12">
                             <div class="w-full 2xl:w-1/3 lg:w-1/2">
                                 <div class="!flex !flex-wrap !items-start !gap-6">
-                                    <img class="mt-5" data-width="50" src="{{ asset('assets/imgs/template/logo/favicon-dark.png') }}" alt="ESCAT">
+                                    <img loading="lazy" decoding="async" class="mt-5" data-width="50" src="{{ asset('assets/imgs/template/logo/favicon-dark.png') }}" alt="ESCAT">
                                     <div>
                                         <h3 class="h4 !text-white reveal-text">Construisons <br> votre avenir</h3>
                                         <p class="!mb-0">

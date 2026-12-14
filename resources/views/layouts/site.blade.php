@@ -114,12 +114,10 @@
     <script src="{{ asset('assets/js/vendors/jquery.magnific-popup.min.js') }}"></script>
     <script src="{{ asset('assets/js/vendors/jquery.odometer.min.js') }}"></script>
     <script src="{{ asset('assets/js/vendors/jquery.appear.js') }}"></script>
-    <script src="{{ asset('assets/js/vendors/jquery.elevatezoom.js') }}"></script>
     <script src="{{ asset('assets/js/vendors/nice-select.js') }}"></script>
     <script src="{{ asset('assets/js/vendors/parallax.js') }}"></script>
     <script src="{{ asset('assets/js/vendors/ripple-2.js') }}"></script>
     <script src="{{ asset('assets/js/vendors/imagesloaded-pkgd.js') }}"></script>
-    <script src="{{ asset('assets/js/vendors/isotope.pkgd.min.js') }}"></script>
     <script src="{{ asset('assets/js/vendors/image-hover-effects.js') }}"></script>
     <script src="{{ asset('assets/js/at-cursor.js') }}"></script>
     <script src="{{ asset('assets/js/main.js') }}?v={{ @filemtime(public_path('assets/js/main.js')) }}"></script>

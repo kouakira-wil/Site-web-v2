@@ -20,7 +20,7 @@
             <div class="apropos-grid">
                 @if ($s->imageUrl())
                     <div class="apropos-media">
-                        <img src="{{ $s->imageUrl() }}" alt="" width="900" height="900"
+                        <img loading="lazy" decoding="async" src="{{ $s->imageUrl() }}" alt="" width="900" height="900"
                              loading="lazy" decoding="async">
 
                         @if ($s->tagList() !== [])

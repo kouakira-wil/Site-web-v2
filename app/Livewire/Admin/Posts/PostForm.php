@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Post;
 use App\Models\PostImage;
 use App\Models\Tag;
+use App\Support\OptimizedImage;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Layout;
@@ -123,7 +124,7 @@ class PostForm extends Component
                 Storage::disk('public')->delete($post->cover_image);
             }
 
-            $post->cover_image = $this->cover->store('articles/couvertures', 'public');
+            $post->cover_image = OptimizedImage::store($this->cover, 'articles/couvertures');
         }
 
         $post->save();
@@ -165,7 +166,7 @@ class PostForm extends Component
         foreach ($this->gallery as $file) {
             PostImage::query()->create([
                 'post_id' => $post->id,
-                'path' => $file->store('actualites/galerie', 'public'),
+                'path' => OptimizedImage::store($file, 'actualites/galerie'),
                 'caption' => $post->title,
                 'position' => $nextPosition++,
             ]);

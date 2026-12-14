@@ -2,9 +2,18 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\CachePublicPage;
 use App\Listeners\LogAuthenticationActivity;
+use App\Models\Category;
 use App\Models\Cycle;
+use App\Models\PageHeader;
+use App\Models\Post;
+use App\Models\PostImage;
 use App\Models\Project;
+use App\Models\ProjectImage;
+use App\Models\Tag;
+use App\Models\TeamMember;
+use App\Models\Testimonial;
 use App\View\Components\Site\FilieresMenu;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Lockout;
@@ -31,6 +40,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->forgetMenuCacheOnContentChange();
+        $this->forgetPageCacheOnContentChange();
         $this->logAuthenticationActivity();
     }
 
@@ -59,6 +69,23 @@ class AppServiceProvider extends ServiceProvider
         foreach ([Project::class, Cycle::class] as $class) {
             $class::saved($forget);
             $class::deleted($forget);
+        }
+    }
+
+    /**
+     * Le cache des pages publiques (CachePublicPage) est refait dès qu'un
+     * contenu affiché sur le site est enregistré ou supprimé.
+     */
+    private function forgetPageCacheOnContentChange(): void
+    {
+        $invalidate = static fn () => CachePublicPage::invalidate();
+
+        foreach ([
+            Category::class, Cycle::class, PageHeader::class, Post::class, PostImage::class,
+            Project::class, ProjectImage::class, Tag::class, TeamMember::class, Testimonial::class,
+        ] as $class) {
+            $class::saved($invalidate);
+            $class::deleted($invalidate);
         }
     }
 }

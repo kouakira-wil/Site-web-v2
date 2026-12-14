@@ -8,8 +8,9 @@ use App\Models\Category;
 use App\Models\Cycle;
 use App\Models\Project;
 use App\Models\ProjectImage;
-use Illuminate\Contracts\View\View;
+use App\Support\OptimizedImage;
 use App\View\Components\Site\FilieresMenu;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Layout;
@@ -212,7 +213,7 @@ class ProjectForm extends Component
         // plus référencé après l'enregistrement sera supprimé du disque.
         $cheminsAvant = $this->storedBlockImagePaths();
 
-        $project = $this->project ?? new Project();
+        $project = $this->project ?? new Project;
 
         $project->fill([
             'category_id' => $data['category_id'],
@@ -354,7 +355,7 @@ class ProjectForm extends Component
             $televerse = $this->blockImages[$index] ?? null;
 
             if ($televerse instanceof TemporaryUploadedFile) {
-                $blocs[$index]['image'] = $televerse->store(self::BLOCK_IMAGE_DIR, 'public');
+                $blocs[$index]['image'] = OptimizedImage::store($televerse, self::BLOCK_IMAGE_DIR);
 
                 continue;
             }
@@ -390,7 +391,7 @@ class ProjectForm extends Component
             Storage::disk('public')->delete($project->cover_image);
         }
 
-        $project->cover_image = $this->cover->store('projets/couvertures', 'public');
+        $project->cover_image = OptimizedImage::store($this->cover, 'projets/couvertures');
     }
 
     private function storeGalleryUploads(Project $project): void
@@ -404,7 +405,7 @@ class ProjectForm extends Component
         foreach ($this->gallery as $file) {
             ProjectImage::query()->create([
                 'project_id' => $project->id,
-                'path' => $file->store('projets/galerie', 'public'),
+                'path' => OptimizedImage::store($file, 'projets/galerie'),
                 'alt' => $project->title,
                 'position' => $nextPosition++,
             ]);

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\Admin\Testimonials;
 
 use App\Models\Testimonial;
+use App\Support\OptimizedImage;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Layout;
@@ -89,7 +90,7 @@ class TestimonialForm extends Component
     {
         $data = $this->validate();
 
-        $testimonial = $this->testimonial ?? new Testimonial();
+        $testimonial = $this->testimonial ?? new Testimonial;
 
         $testimonial->fill([
             'author' => filled($data['author']) ? trim($data['author']) : null,
@@ -106,7 +107,7 @@ class TestimonialForm extends Component
                 Storage::disk('public')->delete($testimonial->photo);
             }
 
-            $testimonial->photo = $this->photo->store('temoignages', 'public');
+            $testimonial->photo = OptimizedImage::store($this->photo, 'temoignages', 800);
         }
 
         $testimonial->save();

@@ -1040,7 +1040,8 @@
         }
     }
 
-    $('.gallery').isotope({
+    // isotope n'est plus chargé (aucune page n'a de .gallery) : appel protégé.
+    $.fn.isotope && $('.gallery').isotope({
         itemSelector: '.items'
     });
 

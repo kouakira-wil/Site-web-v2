@@ -16,7 +16,7 @@
     </div>
     <div class="blog-card-2__thumb hover-effect-1">
         <a href="{{ route('posts.show', $post) }}" class="blog-card-2__img-link">
-            <img src="{{ $post->coverUrl() ?? $fallback }}"
+            <img loading="lazy" decoding="async" src="{{ $post->coverUrl() ?? $fallback }}"
                  class="blog-card-2__img"
                  alt="{{ $post->title }}"
                  loading="lazy" decoding="async">

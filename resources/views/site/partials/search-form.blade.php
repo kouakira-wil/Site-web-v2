@@ -7,7 +7,7 @@
                     <div class="at-search-top !flex !justify-between !items-center">
                         <div class="at-header-logo at-search-logo">
                             <a href="{{ route('home') }}">
-                                <img data-width="30" src="{{ asset('assets/imgs/template/logo/favicon.png') }}" alt="ESCAT">
+                                <img loading="lazy" decoding="async" data-width="30" src="{{ asset('assets/imgs/template/logo/favicon.png') }}" alt="ESCAT">
                                 <p class="h6 fw-700 fz-24 !mb-0">ESCAT</p>
                             </a>
                         </div>

@@ -28,7 +28,7 @@
                                         <span class="card-award-date">[ 19 Oct 2024 ]</span>
                                         <div class="card-award-content">
                                             <div class="card-award-image">
-                                                <img src="{{ asset('assets/imgs/pages/img-40.webp') }}" alt="Award" class="!w-full !h-full" />
+                                                <img loading="lazy" decoding="async" src="{{ asset('assets/imgs/pages/img-40.webp') }}" alt="Award" class="!w-full !h-full" />
                                             </div>
                                             <h3 class="h6 card-award-title !mb-0">Best Web Design Agency</h3>
                                         </div>
@@ -49,7 +49,7 @@
                                         <span class="card-award-date">[ 12 Feb 2026 ]</span>
                                         <div class="card-award-content">
                                             <div class="card-award-image">
-                                                <img src="{{ asset('assets/imgs/pages/img-41.webp') }}" alt="Award" class="!w-full !h-full" />
+                                                <img loading="lazy" decoding="async" src="{{ asset('assets/imgs/pages/img-41.webp') }}" alt="Award" class="!w-full !h-full" />
                                             </div>
                                             <h3 class="h6 card-award-title !mb-0">Digital Agency of the Year</h3>
                                         </div>
@@ -70,7 +70,7 @@
                                         <span class="card-award-date">[ 08 Aug 2025 ]</span>
                                         <div class="card-award-content">
                                             <div class="card-award-image">
-                                                <img src="{{ asset('assets/imgs/pages/img-42.webp') }}" alt="Award" class="!w-full !h-full" />
+                                                <img loading="lazy" decoding="async" src="{{ asset('assets/imgs/pages/img-42.webp') }}" alt="Award" class="!w-full !h-full" />
                                             </div>
                                             <h3 class="h6 card-award-title !mb-0">Innovation in Digital Experience</h3>
                                         </div>
@@ -91,7 +91,7 @@
                                         <span class="card-award-date">[ 19 Oct 2024 ]</span>
                                         <div class="card-award-content">
                                             <div class="card-award-image">
-                                                <img src="{{ asset('assets/imgs/pages/img-43.webp') }}" alt="Award" class="!w-full !h-full" />
+                                                <img loading="lazy" decoding="async" src="{{ asset('assets/imgs/pages/img-43.webp') }}" alt="Award" class="!w-full !h-full" />
                                             </div>
                                             <h3 class="h6 card-award-title !mb-0">Best Integrated Digital Campaign</h3>
                                         </div>
@@ -112,7 +112,7 @@
                                         <span class="card-award-date">[ 03 Apr 2026 ]</span>
                                         <div class="card-award-content">
                                             <div class="card-award-image">
-                                                <img src="{{ asset('assets/imgs/pages/img-44.webp') }}" alt="Award" class="!w-full !h-full" />
+                                                <img loading="lazy" decoding="async" src="{{ asset('assets/imgs/pages/img-44.webp') }}" alt="Award" class="!w-full !h-full" />
                                             </div>
                                             <h3 class="h6 card-award-title !mb-0">Growth-Driven Digital Agency</h3>
                                         </div>

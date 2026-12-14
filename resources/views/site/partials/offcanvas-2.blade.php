@@ -5,7 +5,7 @@
             <div class="at-offcanvas-2-left">
                 <div class="at-header-logo !flex !justify-between !items-center mb-50">
                     <a href="{{ route('home') }}">
-                        <img data-width="80" src="{{ asset('assets/imgs/template/logo/favicon-dark.png') }}" alt="ESCAT">
+                        <img loading="lazy" decoding="async" data-width="80" src="{{ asset('assets/imgs/template/logo/favicon-dark.png') }}" alt="ESCAT">
                         {{-- <p class="h6 fw-700 fz-24 !mb-0">ESCAT</p> --}}
                     </a>
                     <span class="hamburger-close-btn">

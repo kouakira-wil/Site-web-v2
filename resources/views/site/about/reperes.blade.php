@@ -38,12 +38,12 @@
                 @if ($bloc->imageUrl() || $bloc->secondaryImageUrl())
                     <div class="reperes-media">
                         @if ($bloc->secondaryImageUrl())
-                            <img class="reperes-media__petite" src="{{ $bloc->secondaryImageUrl() }}"
+                            <img loading="lazy" decoding="async" class="reperes-media__petite" src="{{ $bloc->secondaryImageUrl() }}"
                                  alt="" width="350" height="450" loading="lazy" decoding="async">
                         @endif
 
                         @if ($bloc->imageUrl())
-                            <img class="reperes-media__grande" src="{{ $bloc->imageUrl() }}"
+                            <img loading="lazy" decoding="async" class="reperes-media__grande" src="{{ $bloc->imageUrl() }}"
                                  alt="" width="650" height="450" loading="lazy" decoding="async">
                         @endif
                     </div>

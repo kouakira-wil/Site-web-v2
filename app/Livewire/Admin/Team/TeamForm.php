@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\Admin\Team;
 
 use App\Models\TeamMember;
+use App\Support\OptimizedImage;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Layout;
@@ -102,7 +103,7 @@ class TeamForm extends Component
     {
         $data = $this->validate();
 
-        $member = $this->member ?? new TeamMember();
+        $member = $this->member ?? new TeamMember;
 
         $member->fill([
             'name' => $data['name'],
@@ -119,7 +120,7 @@ class TeamForm extends Component
                 Storage::disk('public')->delete($member->photo);
             }
 
-            $member->photo = $this->photo->store('equipe', 'public');
+            $member->photo = OptimizedImage::store($this->photo, 'equipe', 800);
         }
 
         $member->save();

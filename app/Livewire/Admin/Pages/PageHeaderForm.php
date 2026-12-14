@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\Admin\Pages;
 
 use App\Models\PageHeader;
+use App\Support\OptimizedImage;
 use App\Support\PageHeaderSchema;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Storage;
@@ -197,7 +198,7 @@ class PageHeaderForm extends Component
             $nouveaux[$champFichier] = $this->retraits[$champFichier] ? null : $anciens[$champFichier];
 
             if ($this->{$champFichier} !== null) {
-                $nouveaux[$champFichier] = $this->{$champFichier}->store(self::IMAGE_DIR, 'public');
+                $nouveaux[$champFichier] = OptimizedImage::store($this->{$champFichier}, self::IMAGE_DIR);
             }
         }
 

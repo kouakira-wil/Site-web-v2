@@ -59,7 +59,7 @@
                         @foreach ($cycles as $cycle)
                             <div class="hover-image">
                                 @if ($cycle->imageUrl())
-                                    <img class="thumb" src="{{ $cycle->imageUrl() }}" alt="{{ $cycle->title }}">
+                                    <img loading="lazy" decoding="async" class="thumb" src="{{ $cycle->imageUrl() }}" alt="{{ $cycle->title }}">
                                 @endif
                             </div>
                         @endforeach
@@ -95,7 +95,7 @@
 
                             <div class="thumb anim-zoomin">
                                 @if ($cycle->imageUrl())
-                                    <img src="{{ $cycle->imageUrl() }}" alt="{{ $cycle->title }}">
+                                    <img loading="lazy" decoding="async" src="{{ $cycle->imageUrl() }}" alt="{{ $cycle->title }}">
                                 @endif
                             </div>
                         </div>

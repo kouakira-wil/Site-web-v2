@@ -55,7 +55,7 @@
                 </div>
 
                 <div class="phare__media">
-                    <img class="phare__photo"
+                    <img loading="lazy" decoding="async" class="phare__photo"
                          src="{{ $s->imageUrl() ?? asset('assets/imgs/pages/img-11.jpg') }}"
                          alt="" width="900" height="900" loading="lazy" decoding="async">
 
