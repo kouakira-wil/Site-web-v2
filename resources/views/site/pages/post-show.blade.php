@@ -7,7 +7,7 @@
                 <div class="sec-1-blog-details !overflow-hidden pt-150 pb-100">
                     <div class="container">
                         <div class="!items-center flex flex-wrap -mx-3 [&>*]:px-3">
-                            <div class="w-full lg:w-2/3 !mx-auto">
+                            <div class="article-colonne">
                                 <div class="nav-menu !flex !items-center !gap-2 !pb-2">
                                     <a href="{{ route('posts.index') }}" class="nav-menu__item neutral-900">Actualités</a>
                                     <span class="nav-menu__item-separator">
@@ -17,7 +17,7 @@
                                     </span>
                                     <span class="nav-menu__item neutral-500">{{ $post->category?->name ?? 'Actualité' }}</span>
                                 </div>
-                                <h2 class="fw-600 !leading-none !mb-0">{{ $post->title }}</h2>
+                                <h1 class="article-titre">{{ App\Support\ArticleBody::insecables($post->title) }}</h1>
                                 <div class="!flex !flex-col md:!flex-row md:!items-end !gap-2 !justify-between pt-30">
                                     <div class="!flex !items-center !gap-2">
                                         <time class="nav-menu__item fz-font-sm neutral-500" datetime="{{ $post->published_at?->toDateString() }}">Publié le {{ $post->published_at?->translatedFormat('d F Y') }}</time>
@@ -67,18 +67,18 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="w-full !pt-8 !pb-0 !mb-8 lg:w-2/3 !mx-auto">
-                                @if ($post->coverUrl())
-                                    <img src="{{ $post->coverUrl() }}" class="!max-w-full !h-auto" alt="{{ $post->title }}">
-                                @endif
-                            </div>
-                            <div class="w-full lg:w-2/3 !mx-auto">
+                            @if ($post->coverUrl())
+                                <div class="article-colonne">
+                                    <img src="{{ $post->coverUrl() }}" class="article-couverture" width="1200" height="800" alt="{{ $post->title }}">
+                                </div>
+                            @endif
+                            <div class="article-colonne">
                                 <div class="content article-texte">
                                     @if ($post->excerpt)
-                                        <h3 class="article-texte__chapo h6 fz-font-2xl fw-400 mb-30">{{ $post->excerpt }}</h3>
+                                        <p class="article-texte__chapo">{{ App\Support\ArticleBody::insecables($post->excerpt) }}</p>
                                     @endif
 
-                                    <div class="post-body fz-font-lg neutral-900">
+                                    <div class="post-body">
                                         {{ $post->bodyHtml() }}
                                     </div>
 
@@ -90,7 +90,7 @@
                                         flex sans largeur, qui se collent au bord gauche du
                                         conteneur au lieu de s'aligner sur le texte.
                                     --}}
-                                    <div class="!flex !flex-wrap !items-center !justify-center !gap-2 pt-40">
+                                    <div class="!flex !flex-wrap !items-center !gap-2 article-rubriques">
                                         @foreach ($categories as $categorie)
                                             <a href="{{ route('posts.index', ['categorie' => $categorie->slug]) }}" class="at-btn filter-btn btn-sm">{{ $categorie->name }}</a>
                                         @endforeach

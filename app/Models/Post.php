@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Models\Concerns\HasSlug;
+use App\Support\ArticleBody;
 use App\Support\Markdown;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -108,7 +109,7 @@ class Post extends Model
 
     public function bodyHtml(): HtmlString
     {
-        return Markdown::toHtml($this->body);
+        return ArticleBody::toHtml($this->body);
     }
 
     public function estimateReadingMinutes(): int

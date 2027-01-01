@@ -3479,9 +3479,37 @@ a.at-megamenu-title-wrap:focus-visible .at-megamenu-title {
 }
 
 /*
- * Lecture d'une actualité : texte noir, justifié sur la largeur du bloc. La
- * coupure des mots évite les grands blancs, surtout sur téléphone.
+ * Lecture d'une actualité. Titre, couverture, texte et galerie partagent la
+ * même colonne : tout s'aligne sur les deux mêmes bords. Texte noir, justifié.
  */
+.article-colonne {
+    width: 100%;
+    max-width: 864px; /* 840 px utiles, gouttières de 12 px déduites */
+    margin-inline: auto;
+}
+
+.article-titre {
+    margin: 8px 0 0;
+    font-size: clamp(30px, 3.6vw, 44px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    text-wrap: pretty;
+}
+
+/* Cadre fixe : une petite photo ou une photo en hauteur remplit aussi le bloc. */
+.article-couverture {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    margin: 32px 0 40px;
+    border-radius: 16px;
+    object-fit: cover;
+    object-position: 50% 25%;
+    background: var(--escat-surface-creuse);
+}
+
 .article-texte__chapo,
 .article-texte .post-body,
 .article-texte .post-body :is(p, li, h1, h2, h3, h4, h5, h6, blockquote, strong, em) {
@@ -3492,4 +3520,127 @@ a.at-megamenu-title-wrap:focus-visible .at-megamenu-title {
 .article-texte .post-body :is(p, li) {
     text-align: justify;
     hyphens: auto;
+}
+
+.article-texte .article-texte__chapo {
+    margin: 0 0 32px;
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+}
+
+.article-texte .post-body :is(p, li) {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.75;
+    letter-spacing: 0;
+}
+
+.article-texte .post-body :is(p, ul, ol, blockquote) {
+    margin: 0 0 24px;
+}
+
+.article-texte .post-body :is(h1, h2, h3, h4, h5, h6) {
+    margin: 48px 0 16px;
+    font-size: clamp(24px, 2.4vw, 30px);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.article-texte .post-body :is(h3, h4, h5, h6) {
+    margin-top: 36px;
+    font-size: 21px;
+}
+
+.article-texte .post-body > :first-child {
+    margin-top: 0;
+}
+
+.article-texte .post-body :is(ul, ol) {
+    padding-left: 24px;
+}
+
+.article-texte .post-body ul {
+    list-style: disc;
+}
+
+.article-texte .post-body ol {
+    list-style: decimal;
+}
+
+.article-texte .post-body li {
+    padding-left: 6px;
+    text-align: left;
+}
+
+.article-texte .post-body li + li {
+    margin-top: 6px;
+}
+
+.article-texte .post-body li::marker {
+    color: var(--escat-brand);
+}
+
+.article-texte .post-body strong {
+    font-weight: 600;
+}
+
+.article-texte .post-body a {
+    color: var(--escat-brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.article-texte .post-body blockquote {
+    padding: 24px 28px;
+    border-radius: 16px;
+    background: var(--escat-surface-douce);
+}
+
+.article-texte .post-body blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+.article-texte .post-body .article-texte__signature {
+    margin: 40px 0 0;
+    font-weight: 600;
+    text-align: left;
+}
+
+.article-texte .post-gallery {
+    margin: 56px 0 0;
+}
+
+.article-texte .post-gallery__frame {
+    border-radius: 12px;
+}
+
+/* Les visages sont en haut des photos en hauteur : on recadre par le bas. */
+.article-texte .post-gallery__frame img {
+    object-position: 50% 20%;
+}
+
+.article-rubriques {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--escat-bordure);
+}
+
+@media (max-width: 767px) {
+    .article-couverture {
+        margin: 24px 0 28px;
+        border-radius: 12px;
+    }
+
+    .article-texte .post-body :is(p, li) {
+        font-size: 17px;
+        line-height: 1.7;
+    }
+
+    .article-texte .post-body :is(h1, h2) {
+        margin-top: 36px;
+    }
 }

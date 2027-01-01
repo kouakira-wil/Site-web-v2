@@ -19,6 +19,9 @@
 
     // Sur une grille à deux colonnes, un total impair laisserait une image
     // orpheline : la première passe alors en pleine largeur et sert d'ouverture.
+    // Une même légende recopiée sous chaque photo n'apprend rien : elle reste
+    // dans la visionneuse et pour les lecteurs d'écran.
+    $legendeRepetee = $total > 1 && $images->pluck('caption')->unique()->count() === 1;
     $premiereEnLarge = ! $troisColonnes && $total > 1 && $total % 2 === 1;
 @endphp
 
@@ -47,7 +50,7 @@
                              decoding="async">
                     </a>
 
-                    @if ($legende)
+                    @if ($legende && ! $legendeRepetee)
                         <figcaption class="post-gallery__caption">{{ $legende }}</figcaption>
                     @endif
                 </figure>
