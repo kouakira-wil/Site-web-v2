@@ -1,7 +1,7 @@
 @php
     // Replis pour les filières sans couverture : les visuels du gabarit
     // (.webp) ne sont pas dans le dépôt.
-    $replis = ['img-11.jpg', 'img-12.jpg', 'img-13.jpg', 'img-14.jpg'];
+    $replis = ['img-12.jpg', 'img-13.jpg', 'img-14.jpg'];
 @endphp
 
 <div class="sec-1-portfolio-1 !overflow-hidden pt-120 pb-110 border-bottom-100">

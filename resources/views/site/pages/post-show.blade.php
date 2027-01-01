@@ -1,7 +1,7 @@
 @php
     // Replis pour les actualités sans couverture : les visuels du gabarit
     // (.webp) ne sont pas dans le dépôt.
-    $replis = ['img-11.jpg', 'img-12.jpg', 'img-13.jpg', 'img-14.jpg'];
+    $replis = ['img-12.jpg', 'img-13.jpg', 'img-14.jpg'];
 @endphp
                 <!-- blog-details section 1 -->
                 <div class="sec-1-blog-details !overflow-hidden pt-150 pb-100">
@@ -73,9 +73,9 @@
                                 @endif
                             </div>
                             <div class="w-full lg:w-2/3 !mx-auto">
-                                <div class="content">
+                                <div class="content article-texte">
                                     @if ($post->excerpt)
-                                        <h3 class="h6 fz-font-2xl fw-400 mb-30">{{ $post->excerpt }}</h3>
+                                        <h3 class="article-texte__chapo h6 fz-font-2xl fw-400 mb-30">{{ $post->excerpt }}</h3>
                                     @endif
 
                                     <div class="post-body fz-font-lg neutral-900">
@@ -133,21 +133,8 @@
                 <div class="sec-2-blog-details !overflow-hidden pt-100 pb-100 bg-neutral-50">
                     <div class="container">
                         <div class="!items-center flex flex-wrap -mx-3 [&>*]:px-3">
-                            <div class="w-full lg:w-1/6">
-                                <span class="at-btn common-black !bg-transparent mb-10 !rounded-none !p-0">
-                                    <span class="!uppercase">
-                                        <span class="text-1">Dernières actualités</span>
-                                        <span class="text-2">Dernières actualités</span>
-                                    </span>
-                                    <i>
-                                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 2.97145e-09 9.9375 1.50485e-07L3.1875 -2.70983e-07C2.77329 -2.70983e-07 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5L10.6875 0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z" fill="currentColor"></path>
-                                        </svg>
-                                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 2.97145e-09 9.9375 1.50485e-07L3.1875 -2.70983e-07C2.77329 -2.70983e-07 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5L10.6875 0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z" fill="currentColor"></path>
-                                        </svg>
-                                    </i>
-                                </span>
+                            <div class="w-full">
+                                <h2 class="h5 fw-600 mb-10">{{ $post->category ? 'Dans la même rubrique : '.$post->category->name : 'À lire aussi' }}</h2>
                             </div>
                         </div>
                         <div class="pt-20 actualites-grille">
@@ -156,7 +143,10 @@
                                 <x-site.blog-card :post="$autre"
                                     :fallback="asset('assets/imgs/pages/'.$replis[$loop->index % count($replis)])" />
                             @empty
-                                <p class="w-full">C’est pour l’instant la seule actualité publiée.</p>
+                                <p class="col-span-full">
+                                    {{ $post->category ? 'C’est pour l’instant la seule actualité de la rubrique « '.$post->category->name.' ».' : 'Aucune autre actualité à proposer pour l’instant.' }}
+                                    <a href="{{ route('posts.index') }}" class="!underline">Voir toutes les actualités</a>
+                                </p>
                             @endforelse
                         </div>
                     </div>

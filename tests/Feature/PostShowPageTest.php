@@ -13,8 +13,8 @@ use Tests\TestCase;
  * Page d'une actualité.
  *
  * Les boutons de partage portaient le logo d'un réseau et le libellé d'un
- * autre : l'icône X menait sur Facebook, annoncée « Twitter ». Et le bloc
- * « Dernières actualités » ne proposait que deux articles de la même rubrique.
+ * autre : l'icône X menait sur Facebook, annoncée « Twitter ». Le bloc du bas
+ * ne propose que des articles de la même rubrique.
  */
 class PostShowPageTest extends TestCase
 {
@@ -96,23 +96,26 @@ class PostShowPageTest extends TestCase
         $this->assertStringNotContainsString(urlencode(url('/journal/article-1')).'"', $contenu);
     }
 
-    public function test_the_bottom_block_holds_every_other_article(): void
+    public function test_the_bottom_block_stops_at_six_articles(): void
     {
-        $this->articles(6);
+        $this->articles(9);
 
-        // Cinq cartes : les six publiés, moins celui qu'on lit.
-        $this->assertSame(5, substr_count($this->basDePage(), 'class="blog-card '));
+        $this->assertSame(6, substr_count($this->basDePage(), 'class="blog-card '));
     }
 
-    public function test_it_no_longer_stops_at_the_same_category(): void
+    public function test_the_bottom_block_stays_in_the_category_of_the_article(): void
     {
         $vie = Category::factory()->create(['name' => 'Vie de l’école', 'slug' => 'vie', 'type' => Category::TYPE_POST]);
         $evenements = Category::factory()->create(['name' => 'Événements', 'slug' => 'evenements', 'type' => Category::TYPE_POST]);
 
         Post::factory()->create(['title' => 'Le lu', 'slug' => 'le-lu', 'category_id' => $vie->id, 'published_at' => now()]);
+        Post::factory()->create(['title' => 'Meme rubrique', 'slug' => 'meme', 'category_id' => $vie->id, 'published_at' => now()->subDays(2)]);
         Post::factory()->create(['title' => 'Autre rubrique', 'slug' => 'autre', 'category_id' => $evenements->id, 'published_at' => now()->subDay()]);
 
-        $this->assertStringContainsString('Autre rubrique', $this->basDePage('le-lu'));
+        $bas = $this->basDePage('le-lu');
+
+        $this->assertStringContainsString('Meme rubrique', $bas);
+        $this->assertStringNotContainsString('Autre rubrique', $bas);
     }
 
     public function test_the_article_being_read_is_not_among_them(): void
@@ -134,13 +137,14 @@ class PostShowPageTest extends TestCase
         $this->assertSame(['Article 4', 'Article 3', 'Article 2'], $titres[1]);
     }
 
-    public function test_a_lone_article_says_so(): void
+    public function test_an_article_alone_in_its_category_says_so(): void
     {
-        $this->articles(1);
+        $this->articles(1, Category::factory()->create(['name' => 'Orientation', 'slug' => 'orientation', 'type' => Category::TYPE_POST]));
 
-        // « Pas d'autre actualité dans cette rubrique » était trompeur : il
-        // n'y en avait pas d'autre du tout.
-        $this->assertStringContainsString('la seule actualité publiée', $this->basDePage());
+        $bas = $this->basDePage();
+
+        $this->assertStringContainsString('la seule actualité de la rubrique « Orientation »', $bas);
+        $this->assertStringContainsString('Voir toutes les actualités', $bas);
     }
 
     public function test_a_draft_stays_out_of_the_bottom_block(): void
@@ -159,10 +163,14 @@ class PostShowPageTest extends TestCase
 
     public function test_every_image_of_the_block_exists(): void
     {
-        Post::factory()->create(['title' => 'Le lu', 'slug' => 'le-lu', 'published_at' => now()]);
-        Post::factory()->create(['title' => 'Sans couverture', 'slug' => 'sans', 'cover_image' => null, 'published_at' => now()->subDay()]);
+        $rubrique = Category::factory()->create(['type' => Category::TYPE_POST]);
+
+        Post::factory()->create(['title' => 'Le lu', 'slug' => 'le-lu', 'category_id' => $rubrique->id, 'published_at' => now()]);
+        Post::factory()->create(['title' => 'Sans couverture', 'slug' => 'sans', 'category_id' => $rubrique->id, 'cover_image' => null, 'published_at' => now()->subDay()]);
 
         preg_match_all('#/assets/imgs/pages/([^"]+)#', $this->basDePage('le-lu'), $images);
+
+        $this->assertNotEmpty($images[1]);
 
         $absents = array_values(array_filter(
             array_unique($images[1]),

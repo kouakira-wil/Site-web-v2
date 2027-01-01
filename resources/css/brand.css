@@ -3477,3 +3477,19 @@ a.at-megamenu-title-wrap:focus-visible .at-megamenu-title {
         gap: 28px;
     }
 }
+
+/*
+ * Lecture d'une actualité : texte noir, justifié sur la largeur du bloc. La
+ * coupure des mots évite les grands blancs, surtout sur téléphone.
+ */
+.article-texte__chapo,
+.article-texte .post-body,
+.article-texte .post-body :is(p, li, h1, h2, h3, h4, h5, h6, blockquote, strong, em) {
+    color: #000 !important;
+}
+
+.article-texte__chapo,
+.article-texte .post-body :is(p, li) {
+    text-align: justify;
+    hyphens: auto;
+}

@@ -4,7 +4,7 @@
     // Replis pour les actualités sans couverture. Les visuels du gabarit
     // (img-23.webp à img-26.webp) ne sont pas dans le dépôt : une actualité
     // sans image y affichait un cadre cassé.
-    $replis = ['img-11.jpg', 'img-12.jpg', 'img-13.jpg', 'img-14.jpg'];
+    $replis = ['img-12.jpg', 'img-13.jpg', 'img-14.jpg'];
 @endphp
 
 <!-- at-sec13-area-start -->

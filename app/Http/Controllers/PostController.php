@@ -10,6 +10,8 @@ use Illuminate\Contracts\View\View;
 
 class PostController extends Controller
 {
+    private const RELATED_LIMIT = 6;
+
     public function index(): View
     {
         return view('site.posts.index', [
@@ -44,15 +46,17 @@ class PostController extends Controller
                 ->where('published_at', '>', $post->published_at)
                 ->orderBy('published_at')->first(),
             /*
-             * Toutes les autres actualités, de la plus récente à la plus
-             * ancienne. La sélection se limitait à deux articles de la même
-             * rubrique : un article seul dans la sienne ne proposait rien.
+             * Seulement la même rubrique, de la plus récente à la plus
+             * ancienne. Quand l'article y est seul, la page le dit et
+             * renvoie vers toutes les actualités.
              */
             'related' => Post::query()
                 ->published()
                 ->with('category')
+                ->where('category_id', $post->category_id)
                 ->whereKeyNot($post->getKey())
                 ->latestFirst()
+                ->take(self::RELATED_LIMIT)
                 ->get(),
         ]);
     }
