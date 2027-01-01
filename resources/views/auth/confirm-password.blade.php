@@ -1,10 +1,10 @@
 <x-guest-layout>
-    <x-authentication-card>
+    <x-authentication-card title="Confirmation">
         <x-slot name="logo">
             <x-authentication-card-logo />
         </x-slot>
 
-        <div class="mb-4 text-sm text-gray-600">
+        <div class="mb-4 text-sm text-app-muted">
             {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
         </div>
 
@@ -15,11 +15,11 @@
 
             <div>
                 <x-label for="password" value="{{ __('Password') }}" />
-                <x-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="current-password" autofocus />
+                <x-input id="password" class="mt-2 block w-full" type="password" name="password" required autocomplete="current-password" autofocus />
             </div>
 
-            <div class="flex justify-end mt-4">
-                <x-button class="ms-4">
+            <div class="mt-8">
+                <x-button class="w-full !py-3.5">
                     {{ __('Confirm') }}
                 </x-button>
             </div>

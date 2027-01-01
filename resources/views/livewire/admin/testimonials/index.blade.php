@@ -43,7 +43,7 @@
                     <x-admin.button variant="secondary" :href="route('admin.testimonials.edit', $testimonial)">Modifier</x-admin.button>
 
                     <x-admin.button variant="danger" wire:click="delete({{ $testimonial->id }})"
-                                    wire:confirm="Supprimer définitivement ce témoignage ?">
+                                    wire:confirm="Supprimer ce témoignage ?|Cette action est définitive.">
                         Supprimer
                     </x-admin.button>
                 </div>

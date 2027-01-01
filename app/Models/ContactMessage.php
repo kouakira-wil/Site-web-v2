@@ -43,6 +43,18 @@ class ContactMessage extends Model
         return $query->where('status', self::STATUS_NEW);
     }
 
+    /**
+     * Même adresse e-mail ou même adresse IP : qui envoie en rafale change
+     * volontiers l'une, rarement les deux.
+     */
+    public function scopeFromSameSender(Builder $query, string $email, ?string $ipAddress): Builder
+    {
+        return $query->where(function (Builder $same) use ($email, $ipAddress): void {
+            $same->where('email', $email)
+                ->when($ipAddress !== null, fn (Builder $ip) => $ip->orWhere('ip_address', $ipAddress));
+        });
+    }
+
     public function markAsRead(): void
     {
         if ($this->status !== self::STATUS_NEW) {

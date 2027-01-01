@@ -8,12 +8,6 @@
         </x-slot:actions>
     </x-admin.heading>
 
-    @if (session('status'))
-        <div role="status" class="mb-4 rounded-lg border border-trend-up bg-trend-up-bg px-5 py-3.5 text-sm font-medium text-trend-up">
-            {{ session('status') }}
-        </div>
-    @endif
-
     {{--
         Les champs viennent de PageHeaderSchema : ce bloc n'affiche que ceux
         que sa section lit réellement, avec les intitulés de ce bloc-là.
@@ -33,22 +27,22 @@
                             @switch($champ['type'])
                                 @case('zone')
                                     <textarea id="{{ $id }}" rows="3" wire:model.blur="{{ $champ['name'] }}"
-                                              class="w-full rounded-md border-app-line bg-white px-3 py-2 text-sm focus:border-brand focus:ring-0"></textarea>
+                                              class="w-full rounded-xl border-transparent bg-app-field px-4 py-2.5 text-sm focus:border-brand focus:ring-0"></textarea>
                                     @break
 
                                 @case('zone-longue')
                                     <textarea id="{{ $id }}" rows="10" wire:model.blur="{{ $champ['name'] }}"
-                                              class="w-full rounded-md border-app-line bg-white px-3 py-2 text-sm leading-relaxed focus:border-brand focus:ring-0"></textarea>
+                                              class="w-full rounded-xl border-transparent bg-app-field px-4 py-2.5 text-sm leading-relaxed focus:border-brand focus:ring-0"></textarea>
                                     @break
 
                                 @case('lignes')
                                     <textarea id="{{ $id }}" rows="4" wire:model.blur="{{ $champ['name'] }}"
-                                              class="w-full rounded-md border-app-line bg-white px-3 py-2 font-mono text-sm focus:border-brand focus:ring-0"></textarea>
+                                              class="w-full rounded-xl border-transparent bg-app-field px-4 py-2.5 font-mono text-sm focus:border-brand focus:ring-0"></textarea>
                                     @break
 
                                 @case('icone')
                                     <select id="{{ $id }}" wire:model.blur="icon"
-                                            class="w-full rounded-md border-app-line bg-white px-3 py-2 text-sm focus:border-brand focus:ring-0">
+                                            class="w-full rounded-xl border-transparent bg-app-field px-4 py-2.5 text-sm focus:border-brand focus:ring-0">
                                         <option value="">Aucun</option>
                                         @foreach ($icones as $nom)
                                             <option value="{{ $nom }}">{{ $nom }}</option>
@@ -59,7 +53,7 @@
                                 @default
                                     <input id="{{ $id }}" type="text" wire:model.blur="{{ $champ['name'] }}"
                                            @class([
-                                               'w-full rounded-md border-app-line bg-white px-3 py-2 focus:border-brand focus:ring-0',
+                                               'w-full rounded-xl border-transparent bg-app-field px-4 py-2.5 focus:border-brand focus:ring-0',
                                                'text-base font-semibold' => in_array($champ['name'], ['title', 'title_accent'], true),
                                                'text-sm' => ! in_array($champ['name'], ['title', 'title_accent'], true),
                                            ])>
@@ -88,7 +82,7 @@
                             <img src="{{ $apercu }}" alt="Aperçu : {{ $champFichier['label'] }}"
                                  class="aspect-[16/10] w-full rounded-md border border-app-line object-cover">
                             <button type="button" wire:click="removeImage('{{ $nom }}')"
-                                    wire:confirm="Retirer cette image ?"
+                                    wire:confirm="Retirer cette image ?|Le retrait prendra effet à l’enregistrement.|Retirer"
                                     class="text-[13px] font-medium text-trend-down hover:underline">
                                 Retirer
                             </button>

@@ -3,7 +3,6 @@
     'value',
     'caption' => null,
     'icon' => 'layers',
-    'tone' => 'blue',
     'trend' => null,
     'href' => null,
 ])
@@ -13,50 +12,41 @@
     // que lorsqu'il y a réellement eu un mouvement.
     $variation = is_numeric($trend) ? (float) $trend : null;
     $enHausse = $variation !== null && $variation > 0;
-
-    $teintes = [
-        'blue' => 'bg-tile-blue text-tile-blue-ink',
-        'amber' => 'bg-tile-amber text-tile-amber-ink',
-        'cyan' => 'bg-tile-cyan text-tile-cyan-ink',
-        'violet' => 'bg-tile-violet text-tile-violet-ink',
-    ];
-
     $balise = $href ? 'a' : 'div';
 @endphp
 
 <{{ $balise }}
     @if ($href) href="{{ $href }}" @endif
-    {{ $attributes->class([
-        'block rounded-lg border border-app-line bg-app-card p-5 transition-shadow duration-200',
-        'hover:shadow-[0_2px_12px_rgba(30,32,37,0.08)]' => (bool) $href,
-    ]) }}
+    {{ $attributes->class(['group block rounded-card bg-app-card p-5']) }}
 >
-    <div class="flex items-start justify-between gap-4">
-        <p class="text-xs font-semibold uppercase tracking-[0.06em] text-app-muted">{{ $label }}</p>
+    <div class="flex items-center justify-between gap-3">
+        <p class="text-sm text-app-muted">{{ $label }}</p>
+
+        @if ($href)
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-app-field text-ink transition-colors group-hover:bg-brand group-hover:text-white">
+                <x-admin.icon name="arrow" class="h-4 w-4" />
+            </span>
+        @endif
+    </div>
+
+    <div class="mt-3 flex items-center gap-3">
+        <x-admin.icon :name="$icon" class="h-7 w-7 shrink-0" />
+        <p class="text-[32px] font-medium leading-none tracking-tight">{{ $value }}</p>
 
         @if ($variation !== null && $variation != 0)
             <span @class([
-                'inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-xs font-semibold',
-                'bg-trend-up-bg text-trend-up' => $enHausse,
-                'bg-trend-down-bg text-trend-down' => ! $enHausse,
+                'inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium',
+                'bg-lime text-lime-ink' => $enHausse,
+                'bg-trend-down-bg text-red-700' => ! $enHausse,
             ])>
-                <span aria-hidden="true">{{ $enHausse ? '▴' : '▾' }}</span>
-                {{ number_format(abs($variation), 2, ',', ' ') }} %
+                <span aria-hidden="true">{{ $enHausse ? '↗' : '↘' }}</span>
+                {{ number_format(abs($variation), 0, ',', ' ') }} %
                 <span class="sr-only">{{ $enHausse ? 'en hausse' : 'en baisse' }} par rapport au mois précédent</span>
             </span>
         @endif
     </div>
 
-    <div class="mt-4 flex items-end justify-between gap-4">
-        <div class="min-w-0">
-            <p class="text-[26px] font-semibold leading-none">{{ $value }}</p>
-            @if ($caption)
-                <p class="mt-3 truncate text-[13px] text-app-muted">{{ $caption }}</p>
-            @endif
-        </div>
-
-        <span class="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-md {{ $teintes[$tone] ?? $teintes['blue'] }}">
-            <x-admin.icon :name="$icon" class="h-6 w-6" />
-        </span>
-    </div>
+    @if ($caption)
+        <p class="mt-3 truncate text-[13px] text-app-muted">{{ $caption }}</p>
+    @endif
 </{{ $balise }}>

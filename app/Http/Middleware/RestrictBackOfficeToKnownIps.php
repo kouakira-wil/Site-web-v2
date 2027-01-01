@@ -23,14 +23,7 @@ class RestrictBackOfficeToKnownIps
 {
     public function handle(Request $request, Closure $next): Response
     {
-        /** @var array<int, string> $autorisees */
-        $autorisees = config('admin.ip_allowlist', []);
-
-        if ($autorisees === []) {
-            return $next($request);
-        }
-
-        if (! in_array($request->ip(), $autorisees, true)) {
+        if (! self::allows($request)) {
             Log::channel('auth')->warning('Back-office : adresse IP refusée.', [
                 'ip' => $request->ip(),
                 'chemin' => $request->path(),
@@ -40,5 +33,13 @@ class RestrictBackOfficeToKnownIps
         }
 
         return $next($request);
+    }
+
+    public static function allows(Request $request): bool
+    {
+        /** @var array<int, string> $autorisees */
+        $autorisees = config('admin.ip_allowlist', []);
+
+        return $autorisees === [] || in_array($request->ip(), $autorisees, true);
     }
 }

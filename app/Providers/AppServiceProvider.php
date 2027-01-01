@@ -3,6 +3,9 @@
 namespace App\Providers;
 
 use App\Http\Middleware\CachePublicPage;
+use App\Http\Middleware\EnsureAdminsUseTwoFactor;
+use App\Http\Middleware\EnsureUserIsStaff;
+use App\Http\Middleware\RestrictBackOfficeToKnownIps;
 use App\Listeners\LogAuthenticationActivity;
 use App\Models\Category;
 use App\Models\Cycle;
@@ -22,7 +25,10 @@ use Illuminate\Auth\Events\Logout;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
+use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -39,9 +45,39 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        URL::forceHttps($this->app->isProduction());
+        $this->requireStrongPasswords();
+        $this->recheckAccessOnEveryLivewireAction();
         $this->forgetMenuCacheOnContentChange();
         $this->forgetPageCacheOnContentChange();
         $this->logAuthenticationActivity();
+    }
+
+    /**
+     * Douze caractères au moins et, en production, un mot de passe absent
+     * des fuites connues (seul un fragment de son empreinte est transmis).
+     */
+    private function requireStrongPasswords(): void
+    {
+        Password::defaults(fn (): Password => $this->app->isProduction()
+            ? Password::min(12)->uncompromised()
+            : Password::min(12));
+    }
+
+    /**
+     * Livewire ne rejoue sur ses actions que les intergiciels qu'il connaît.
+     *
+     * Sans ceci, un compte privé de ses droits gardait la main tant que sa
+     * page restait ouverte : adresse IP, rôle et second facteur n'étaient
+     * vérifiés qu'au chargement.
+     */
+    private function recheckAccessOnEveryLivewireAction(): void
+    {
+        Livewire::addPersistentMiddleware([
+            RestrictBackOfficeToKnownIps::class,
+            EnsureUserIsStaff::class,
+            EnsureAdminsUseTwoFactor::class,
+        ]);
     }
 
     /**

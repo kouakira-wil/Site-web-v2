@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\Admin;
 
 use App\Models\ContactMessage;
+use App\Models\NewsletterSubscriber;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\TeamMember;
@@ -44,25 +45,28 @@ class Dashboard extends Component
     }
 
     /**
-     * Publications par mois sur l'année écoulée, pour l'histogramme.
+     * Publications et messages reçus par mois sur l'année écoulée.
      *
-     * @return array<int, array{mois: string, actualites: int, filieres: int}>
+     * @return array<int, array{mois: string, actualites: int, filieres: int, messages: int}>
      */
     private function historique(): array
     {
         $depuis = CarbonImmutable::now()->startOfMonth()->subMonths(self::MOIS_HISTORIQUE - 1);
 
-        $parMois = function (string $modele) use ($depuis): Collection {
+        $parMois = function (string $modele, string $colonne = 'published_at') use ($depuis): Collection {
             return $modele::query()
-                ->whereNotNull('published_at')
-                ->where('published_at', '>=', $depuis)
-                ->get(['published_at'])
-                ->groupBy(fn ($ligne): string => $ligne->published_at->format('Y-m'))
+                // Un brouillon daté n'est pas une publication.
+                ->when($colonne === 'published_at', fn (Builder $query) => $query->where('status', 'published'))
+                ->whereNotNull($colonne)
+                ->where($colonne, '>=', $depuis)
+                ->get([$colonne])
+                ->groupBy(fn ($ligne): string => $ligne->{$colonne}->format('Y-m'))
                 ->map(fn (Collection $groupe): int => $groupe->count());
         };
 
         $actualites = $parMois(Post::class);
         $filieres = $parMois(Project::class);
+        $messages = $parMois(ContactMessage::class, 'created_at');
 
         $lignes = [];
 
@@ -74,6 +78,7 @@ class Dashboard extends Component
                 'mois' => $mois->translatedFormat('M'),
                 'actualites' => $actualites->get($cle, 0),
                 'filieres' => $filieres->get($cle, 0),
+                'messages' => $messages->get($cle, 0),
             ];
         }
 
@@ -92,7 +97,7 @@ class Dashboard extends Component
         $fin = $aujourdhui->endOfMonth();
 
         $publications = Post::query()
-            ->whereNotNull('published_at')
+            ->where('status', Post::STATUS_PUBLISHED)
             ->whereBetween('published_at', [$debut->startOfDay(), $fin->endOfDay()])
             ->get(['published_at'])
             ->groupBy(fn ($ligne): string => $ligne->published_at->toDateString())
@@ -130,23 +135,27 @@ class Dashboard extends Component
         $brouillonsFilieres = Project::query()->where('status', Project::STATUS_DRAFT)->count();
         $brouillonsPosts = Post::query()->where('status', Post::STATUS_DRAFT)->count();
 
+        $filieresPubliees = Project::query()->published()->count();
+        $actualitesPubliees = Post::query()->published()->count();
+        $programmees = Post::query()->where('status', Post::STATUS_PUBLISHED)->where('published_at', '>', now())->count();
+        $totalMessages = ContactMessage::query()->count();
+        $nonLus = ContactMessage::query()->unread()->count();
+
         return view('livewire.admin.dashboard', [
             'stats' => [
                 [
                     'label' => 'Filières publiées',
-                    'value' => Project::query()->published()->count(),
+                    'value' => $filieresPubliees,
                     'caption' => $brouillonsFilieres.' brouillon'.($brouillonsFilieres > 1 ? 's' : ''),
                     'icon' => 'layers',
-                    'tone' => 'blue',
                     'trend' => $this->variationMensuelle(Project::query()),
                     'route' => route('admin.projects.index'),
                 ],
                 [
                     'label' => 'Actualités publiées',
-                    'value' => Post::query()->published()->count(),
+                    'value' => $actualitesPubliees,
                     'caption' => $brouillonsPosts.' brouillon'.($brouillonsPosts > 1 ? 's' : ''),
                     'icon' => 'news',
-                    'tone' => 'amber',
                     'trend' => $this->variationMensuelle(Post::query()),
                     'route' => route('admin.posts.index'),
                 ],
@@ -155,27 +164,35 @@ class Dashboard extends Component
                     'value' => TeamMember::query()->active()->count(),
                     'caption' => TeamMember::query()->where('is_active', false)->count().' masqué(s)',
                     'icon' => 'users',
-                    'tone' => 'cyan',
                     'trend' => null,
                     'route' => route('admin.team.index'),
                 ],
                 [
-                    'label' => 'Messages non lus',
-                    'value' => ContactMessage::query()->unread()->count(),
-                    'caption' => ContactMessage::query()->count().' au total',
-                    'icon' => 'mail',
-                    'tone' => 'violet',
-                    'trend' => $this->variationMensuelle(ContactMessage::query()),
-                    'route' => route('admin.messages.index'),
+                    'label' => 'Abonnés à la lettre',
+                    'value' => NewsletterSubscriber::query()->subscribed()->count(),
+                    'caption' => 'Lettre d’information',
+                    'icon' => 'bell',
+                    'trend' => $this->variationMensuelle(NewsletterSubscriber::query()),
+                    'route' => route('admin.newsletter.index'),
                 ],
             ],
+
+            'contenus' => [
+                'publies' => $filieresPubliees + $actualitesPubliees,
+                'brouillons' => $brouillonsFilieres + $brouillonsPosts,
+                'programmes' => $programmees,
+            ],
+            'nonLus' => $nonLus,
+            'totalMessages' => $totalMessages,
+            'partLue' => $totalMessages > 0 ? (int) round(($totalMessages - $nonLus) / $totalMessages * 100) : 100,
+            'variationMessages' => $this->variationMensuelle(ContactMessage::query()),
 
             'historique' => $this->historique(),
             'calendrier' => $this->calendrier(),
 
             // Programmées : la date de parution est encore à venir.
             'aVenir' => Post::query()
-                ->whereNotNull('published_at')
+                ->where('status', Post::STATUS_PUBLISHED)
                 ->where('published_at', '>', now())
                 ->orderBy('published_at')
                 ->take(4)

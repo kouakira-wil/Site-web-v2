@@ -109,8 +109,9 @@ class ProjectManagementTest extends TestCase
         Livewire::test(ProjectForm::class)
             ->set('title', 'Projet douteux')
             ->set('cover', UploadedFile::fake()->create('script.php', 20))
-            ->call('save')
-            ->assertHasErrors('cover');
+            // Refusé dès l'envoi, avant même l'enregistrement.
+            ->assertHasErrors('cover')
+            ->assertSet('cover', null);
     }
 
 

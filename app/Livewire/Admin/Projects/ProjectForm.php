@@ -159,7 +159,7 @@ class ProjectForm extends Component
             'category_id' => ['nullable', 'exists:categories,id'],
             'client' => ['nullable', 'string', 'max:150'],
             'year' => ['nullable', 'integer', 'min:1990', 'max:2100'],
-            'external_url' => ['nullable', 'url', 'max:255'],
+            'external_url' => ['nullable', 'url:http,https', 'max:255'],
             'excerpt' => ['nullable', 'string', 'max:400'],
             'description' => ['nullable', 'string', 'max:20000'],
             'objectives' => ['nullable', 'string', 'max:4000'],
@@ -260,7 +260,7 @@ class ProjectForm extends Component
 
         $this->reset('cover', 'gallery', 'blockImages');
 
-        session()->flash('status', 'Projet enregistré.');
+        session()->flash('notify', 'Filière enregistrée.');
 
         $this->redirectRoute('admin.projects.edit', $project, navigate: true);
     }
@@ -277,6 +277,7 @@ class ProjectForm extends Component
         $image->delete();
 
         $this->project->refresh();
+        $this->dispatch('notify', message: 'Image supprimée.');
     }
 
     public function removeCover(): void
@@ -288,6 +289,7 @@ class ProjectForm extends Component
         Storage::disk('public')->delete($this->project->cover_image);
         $this->project->update(['cover_image' => null]);
         $this->project->refresh();
+        $this->dispatch('notify', message: 'Image de couverture retirée.');
     }
 
     /**
@@ -417,7 +419,7 @@ class ProjectForm extends Component
         return view('livewire.admin.projects.form', [
             'categories' => Category::query()->ofType(Category::TYPE_PROJECT)->ordered()->get(),
             'cycles' => Cycle::query()->ordered()->get(),
-            'pageTitle' => $this->project?->exists ? 'Modifier le projet' : 'Nouveau projet',
+            'pageTitle' => $this->project?->exists ? 'Modifier la filière' : 'Nouvelle filière',
         ]);
     }
 }

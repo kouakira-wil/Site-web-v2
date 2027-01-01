@@ -32,9 +32,9 @@
                     </div>
                 </div>
                 <!-- archive-1 section 2 -->
-                <div class="sec-2-archive-1 !overflow-hidden pt-100 pb-100">
+                <div class="sec-2-archive-1 !overflow-hidden pt-60 pb-100">
                     <div class="container">
-                        <div class="flex flex-wrap -mx-3 [&>*]:px-3">
+                        <div class="actualites-grille">
                             <!-- beautify ignore:start -->
             @forelse ($posts as $post)
                                 <x-site.blog-card

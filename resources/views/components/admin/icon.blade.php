@@ -7,6 +7,19 @@
 
 @php
     $traces = [
+        'arrow' => '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+        'left' => '<path d="m15 5-7 7 7 7"/>',
+        'right' => '<path d="m9 5 7 7-7 7"/>',
+        'close' => '<path d="M6 6l12 12M18 6 6 18"/>',
+        'check' => '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+        'trash' => '<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>',
+        'reply' => '<path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6v1"/>',
+        'archive' => '<rect x="3.5" y="4" width="17" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/>',
+        'inbox' => '<path d="M4 13h4.5l1.5 2.5h4l1.5-2.5H20"/><path d="M6.5 5h11L20 13v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4L6.5 5Z"/>',
+        'dot' => '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/>',
+        'user' => '<circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+        'chart' => '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+        'star' => '<path d="m12 4 2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8L7 19l1.1-5.5L4 9.7 9.6 9 12 4Z"/>',
         'gauge' => '<path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="m13.4 10.6 3.6-3.6"/><path d="M4.2 18a9 9 0 1 1 15.6 0"/>',
         'layers' => '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
         'news' => '<path d="M4 5h13a1 1 0 0 1 1 1v12a2 2 0 0 0 2 2H5a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1Z"/><path d="M18 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/>',

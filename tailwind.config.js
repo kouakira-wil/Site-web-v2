@@ -1,31 +1,27 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
-import typography from '@tailwindcss/typography';
 
 /**
  * Tailwind configuration for the BACK OFFICE.
  *
- * The palette, typography and button metrics mirror the Orisa template's own
- * design tokens (the --at-* custom properties in public/assets/css/main.css),
- * so the dashboard reads as the same product as the public site without
- * pulling in that 1 MB stylesheet — the dashboard's tables, sidebar and form
- * grids have no counterpart in the template anyway.
+ * Cartes blanches très arrondies sur fond gris-bleu, bleu ESCAT pour les
+ * actions, vert citron en touche. Propre au back-office.
  *
  * The public site uses tailwind.site.config.js instead.
  */
 
-/** Orisa neutral ramp, copied from main.css :root. */
+/** Neutres froids de l'administration. */
 const neutral = {
-    0: '#FEFEFE',
-    50: '#F2F2F2',
-    100: '#DFDFDF',
-    200: '#CDCCCC',
-    300: '#B7B7B7',
-    500: '#585959',
-    700: '#303030',
-    800: '#212121',
-    900: '#1D1D1D',
-    950: '#0F0F0F',
+    0: '#FFFFFF',
+    50: '#F3F5FA',
+    100: '#E8EBF3',
+    200: '#D5DAE6',
+    300: '#B4BBCB',
+    500: '#636B7E',
+    700: '#333A4A',
+    800: '#1E2431',
+    900: '#141824',
+    950: '#0B0E16',
 };
 
 export default {
@@ -57,24 +53,32 @@ export default {
                 brand: {
                     DEFAULT: '#2646D0',
                     dark: '#1C35A0',
+                    navy: '#0E1F66',
+                    soft: '#E9EDFC',
+                },
+
+                // Vert citron : touche vive, toujours sous un texte sombre.
+                lime: {
+                    DEFAULT: '#C8F04F',
+                    deep: '#9CC41F',
+                    ink: '#2F3D00',
                 },
 
                 accent: {
-                    DEFAULT: '#F0460E',
-                    soft: '#FF7A4D',
-                    deep: '#C0330A',
+                    DEFAULT: '#2646D0',
+                    soft: '#6C84E6',
+                    deep: '#1C35A0',
                 },
 
-                // Palette du tableau de bord (d'après la maquette Velzon) :
-                // fond d'application gris-bleu, cartes blanches, pastilles
-                // pastel pour les tuiles d'icônes, vert/rouge pour les
-                // variations. Le bleu de marque ESCAT reste la couleur d'action.
+                // Fond gris-bleu, cartes blanches sans filet, champs teintés.
                 app: {
-                    bg: '#F3F3F9',
+                    frame: '#DFE3EC',
+                    bg: '#F0F2F8',
                     card: '#FFFFFF',
-                    line: '#E9EBEC',
-                    text: '#212529',
-                    muted: '#878A99',
+                    field: '#F3F5FA',
+                    line: '#E8EBF3',
+                    text: '#141824',
+                    muted: '#636B7E',
                 },
                 tile: {
                     blue: '#DFF0FA',
@@ -104,13 +108,11 @@ export default {
             fontSize: {
                 'display-sm': ['clamp(1.5rem, 1rem + 1.6vw, 2.25rem)', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
                 'display-md': ['clamp(2rem, 1.2rem + 3vw, 3rem)', { lineHeight: '1.15', letterSpacing: '-0.01em' }],
-                // Orisa's button metrics: small, medium weight, wide tracking.
-                btn: ['12px', { lineHeight: '1.5', letterSpacing: '0.05em' }],
+                btn: ['14px', { lineHeight: '1.4', letterSpacing: '0' }],
             },
 
             borderRadius: {
-                // rounded-4 / rounded-5 in the template.
-                card: '1rem',
+                card: '1.25rem',
                 panel: '2rem',
             },
 
@@ -124,5 +126,5 @@ export default {
         },
     },
 
-    plugins: [forms, typography],
+    plugins: [forms],
 };

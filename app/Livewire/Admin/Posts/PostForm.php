@@ -136,7 +136,7 @@ class PostForm extends Component
         $this->slug = $post->slug;
         $this->reset('cover', 'gallery');
 
-        session()->flash('status', 'Article enregistré.');
+        session()->flash('notify', 'Actualité enregistrée.');
 
         $this->redirectRoute('admin.posts.edit', $post, navigate: true);
     }
@@ -153,6 +153,7 @@ class PostForm extends Component
         $image->delete();
 
         $this->post->refresh();
+        $this->dispatch('notify', message: 'Image supprimée.');
     }
 
     private function storeGalleryUploads(Post $post): void
@@ -182,6 +183,7 @@ class PostForm extends Component
         Storage::disk('public')->delete($this->post->cover_image);
         $this->post->update(['cover_image' => null]);
         $this->post->refresh();
+        $this->dispatch('notify', message: 'Image de couverture retirée.');
     }
 
     public function render(): View

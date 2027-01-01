@@ -76,8 +76,8 @@ step "Vérifications"
 [[ -f "$PUBLIC_DIR/index.php" ]] || fail "Racine du domaine introuvable (${PUBLIC_DIR}/index.php) : précisez-la avec PUBLIC_DIR=…"
 command -v git >/dev/null || fail "git n'est pas installé."
 command -v composer >/dev/null || fail "composer n'est pas installé."
-"$PHP" -r 'exit(version_compare(PHP_VERSION, "8.3.0", ">=") ? 0 : 1);' \
-    || fail "PHP 8.3 ou plus est requis (Laravel 13) : $("$PHP" -r 'echo PHP_VERSION;')."
+"$PHP" -r 'exit(version_compare(PHP_VERSION, "8.4.1", ">=") ? 0 : 1);' \
+    || fail "PHP 8.4.1 ou plus est requis : $("$PHP" -r 'echo PHP_VERSION;')."
 
 # Le serveur ne doit pas porter de modifications locales : elles seraient
 # écrasées ou bloqueraient la mise à jour.

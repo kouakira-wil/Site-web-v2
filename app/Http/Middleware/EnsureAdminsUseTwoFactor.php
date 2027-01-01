@@ -22,13 +22,7 @@ class EnsureAdminsUseTwoFactor
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $user = $request->user();
-
-        if (! config('admin.require_two_factor_for_admins', true)) {
-            return $next($request);
-        }
-
-        if ($user !== null && $user->isAdmin() && $user->two_factor_confirmed_at === null) {
+        if (self::blocks($request)) {
             return redirect()
                 ->route('profile.show')
                 ->with(
@@ -38,5 +32,15 @@ class EnsureAdminsUseTwoFactor
         }
 
         return $next($request);
+    }
+
+    public static function blocks(Request $request): bool
+    {
+        $user = $request->user();
+
+        return config('admin.require_two_factor_for_admins', true)
+            && $user !== null
+            && $user->isAdmin()
+            && $user->two_factor_confirmed_at === null;
     }
 }

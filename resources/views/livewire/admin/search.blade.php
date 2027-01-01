@@ -6,14 +6,14 @@
     />
 
     <x-admin.card class="mb-4">
-        <label for="recherche-terme" class="mb-2 block text-xs font-semibold uppercase tracking-[0.06em] text-app-muted">
+        <label for="recherche-terme" class="mb-2 block text-sm font-medium">
             Votre recherche
         </label>
         <div class="relative max-w-xl">
             <x-admin.icon name="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-app-muted" />
             <input id="recherche-terme" type="search" wire:model.live.debounce.300ms="q"
                    placeholder="Une filière, une actualité, un message…" autocomplete="off"
-                   class="w-full rounded-md border-app-line bg-white py-2.5 pl-9 pr-3 text-sm placeholder:text-app-muted focus:border-brand focus:ring-0">
+                   class="w-full rounded-full border-transparent bg-app-field py-2.5 pl-9 pr-3 text-sm placeholder:text-app-muted focus:border-brand focus:ring-0">
         </div>
     </x-admin.card>
 

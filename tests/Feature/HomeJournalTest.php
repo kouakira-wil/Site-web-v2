@@ -83,12 +83,12 @@ class HomeJournalTest extends TestCase
     public function test_the_row_asks_for_equal_heights(): void
     {
         /*
-         * Sans `items-stretch`, chaque carte s'arrêtait à la hauteur de son
+         * Hors de la grille, chaque carte s'arrêtait à la hauteur de son
          * propre titre et les dates ne s'alignaient pas.
          */
         $this->articles(4);
 
-        $this->assertStringContainsString('!items-stretch', $this->section());
+        $this->assertStringContainsString('actualites-grille', $this->section());
     }
 
     public function test_an_article_without_a_cover_falls_back_on_an_image_that_exists(): void

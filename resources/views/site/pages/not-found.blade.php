@@ -70,22 +70,22 @@
                             <div class="client-capsule-wrapper">
                                 <p data-t-throwable-el="">
                                     <span class="client-box bg-neutral-500">
-                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-01.png') }}" alt="image">
+                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-01.jpg') }}" alt="image">
                                     </span>
                                 </p>
                                 <p data-t-throwable-el="">
                                     <span class="client-box">
-                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-02.png') }}" alt="image">
+                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-02.jpg') }}" alt="image">
                                     </span>
                                 </p>
                                 <p data-t-throwable-el="">
                                     <span class="client-box">
-                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-03.png') }}" alt="image">
+                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-03.jpg') }}" alt="image">
                                     </span>
                                 </p>
                                 <p data-t-throwable-el="">
                                     <span class="client-box">
-                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-04.png') }}" alt="image">
+                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-04.jpg') }}" alt="image">
                                     </span>
                                 </p>
                                 <p data-t-throwable-el="">
@@ -100,27 +100,12 @@
                                 </p>
                                 <p data-t-throwable-el="">
                                     <span class="client-box">
-                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-07.png') }}" alt="image">
-                                    </span>
-                                </p>
-                                <p data-t-throwable-el="">
-                                    <span class="client-box">
-                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-08.png') }}" alt="image">
-                                    </span>
-                                </p>
-                                <p data-t-throwable-el="">
-                                    <span class="client-box">
-                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-09.png') }}" alt="image">
-                                    </span>
-                                </p>
-                                <p data-t-throwable-el="">
-                                    <span class="client-box">
-                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-10.png') }}" alt="image">
+                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-07.jpg') }}" alt="image">
                                     </span>
                                 </p>
                                 <p data-t-throwable-el="">
                                     <span class="client-box bg-neutral-500">
-                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-02.png') }}" alt="image">
+                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-02.jpg') }}" alt="image">
                                     </span>
                                 </p>
                                 <p data-t-throwable-el="">
@@ -130,12 +115,12 @@
                                 </p>
                                 <p data-t-throwable-el="">
                                     <span class="client-box">
-                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-07.png') }}" alt="image">
+                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-07.jpg') }}" alt="image">
                                     </span>
                                 </p>
                                 <p data-t-throwable-el="">
                                     <span class="client-box">
-                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-03.png') }}" alt="image">
+                                        <img class="invert-1" src="{{ asset('assets/imgs/template/logo/logo-brand-03.jpg') }}" alt="image">
                                     </span>
                                 </p>
                             </div>

@@ -7,6 +7,7 @@ namespace App\Livewire\Admin\Pages;
 use App\Models\PageHeader;
 use App\Support\OptimizedImage;
 use App\Support\PageHeaderSchema;
+use App\Support\SafeLink;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Layout;
@@ -108,7 +109,7 @@ class PageHeaderForm extends Component
             'intro' => ['nullable', 'string', 'max:600'],
             'body' => ['nullable', 'string', 'max:6000'],
             'cta_label' => ['nullable', 'string', 'max:80'],
-            'cta_url' => ['nullable', 'string', 'max:255'],
+            'cta_url' => ['nullable', 'string', 'max:255', SafeLink::RULE],
             'tags' => ['nullable', 'string', 'max:400'],
             // Liste fermée : un nom libre ne rendrait aucun pictogramme.
             'icon' => ['nullable', 'string', 'in:'.implode(',', self::ICONES)],
@@ -242,7 +243,7 @@ class PageHeaderForm extends Component
         $this->retraits = ['image' => false, 'image_secondary' => false];
         $this->header->refresh();
 
-        session()->flash('status', 'Bloc enregistré.');
+        $this->dispatch('notify', message: 'Bloc enregistré.');
     }
 
     public function render(): View

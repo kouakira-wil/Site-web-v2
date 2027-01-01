@@ -49,10 +49,10 @@
                         </div>
                         {{--
                             Les quatre dernières actualités, sur une rangée.
-                            `items-stretch` aligne le bas des cartes : sans lui,
+                            La grille aligne le bas des cartes : sans lui,
                             chacune s'arrêtait à la hauteur de son propre titre.
                         --}}
-                        <div class="!items-stretch flex flex-wrap -mx-3 [&>*]:px-3 gap-y-6">
+                        <div class="actualites-grille actualites-grille--quatre">
                             @forelse ($recentPosts as $post)
                                 {{--
                                     Sur mobile et tablette, la vignette passe
@@ -61,7 +61,7 @@
                                 --}}
                                 <x-site.blog-card
                                     :post="$post"
-                                    class="!w-full lg:!w-1/4 news-card-item blog-card--vignette"
+                                    class="news-card-item blog-card--vignette"
                                     :fallback="asset('assets/imgs/pages/'.$replis[$loop->index % count($replis)])"
                                 />
                             @empty

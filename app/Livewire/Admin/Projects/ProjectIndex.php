@@ -14,7 +14,7 @@ use Livewire\Component;
 use Livewire\WithPagination;
 
 #[Layout('layouts.admin')]
-#[Title('Projets')]
+#[Title('Filières')]
 class ProjectIndex extends Component
 {
     use WithPagination;

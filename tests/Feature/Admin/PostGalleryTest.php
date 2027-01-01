@@ -93,8 +93,9 @@ class PostGalleryTest extends TestCase
         Livewire::test(PostForm::class)
             ->set('title', 'Actualite douteuse')
             ->set('gallery', [UploadedFile::fake()->create('script.php', 20)])
-            ->call('save')
-            ->assertHasErrors('gallery.0');
+            // Refusé dès l'envoi, avant même l'enregistrement.
+            ->assertHasErrors('gallery.0')
+            ->assertSet('gallery', []);
     }
 
     public function test_deleting_a_post_removes_its_gallery_rows(): void

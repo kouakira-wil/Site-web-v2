@@ -67,13 +67,15 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="w-full !py-12 mb-40 lg:!mb-60 lg:w-2/3 !mx-auto">
-                                <img src="{{ $post->coverUrl() ?? asset('assets/imgs/pages/img-212.webp') }}" class="!max-w-full !h-auto" alt="{{ $post->title }}">
+                            <div class="w-full !pt-8 !pb-0 !mb-8 lg:w-2/3 !mx-auto">
+                                @if ($post->coverUrl())
+                                    <img src="{{ $post->coverUrl() }}" class="!max-w-full !h-auto" alt="{{ $post->title }}">
+                                @endif
                             </div>
                             <div class="w-full lg:w-2/3 !mx-auto">
                                 <div class="content">
                                     @if ($post->excerpt)
-                                        <h3 class="h6 fz-font-2xl fw-400 mb-60">{{ $post->excerpt }}</h3>
+                                        <h3 class="h6 fz-font-2xl fw-400 mb-30">{{ $post->excerpt }}</h3>
                                     @endif
 
                                     <div class="post-body fz-font-lg neutral-900">
@@ -148,7 +150,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="pt-20 !items-stretch flex flex-wrap -mx-3 [&>*]:px-3 gap-y-6">
+                        <div class="pt-20 actualites-grille">
                             <!-- beautify ignore:start -->
             @forelse ($related as $autre)
                                 <x-site.blog-card :post="$autre"

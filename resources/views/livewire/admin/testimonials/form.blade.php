@@ -7,12 +7,6 @@
         </x-slot:actions>
     </x-admin.heading>
 
-    @if (session('status'))
-        <div role="status" class="mb-4 rounded-lg border border-trend-up bg-trend-up-bg px-5 py-3.5 text-sm font-medium text-trend-up">
-            {{ session('status') }}
-        </div>
-    @endif
-
     <form wire:submit="save" class="grid gap-4 lg:grid-cols-3">
         <div class="lg:col-span-2">
             <x-admin.card title="Le témoignage">
@@ -21,7 +15,7 @@
                                    hint="Les guillemets « » sont ajoutés à la saisie, comme sur les témoignages existants."
                                    :error="$errors->first('quote')">
                         <textarea id="temoignage-texte" rows="5" wire:model.blur="quote"
-                                  class="w-full rounded-md border-app-line bg-white px-3 py-2.5 text-sm leading-relaxed focus:border-brand focus:ring-0"></textarea>
+                                  class="w-full rounded-xl border-transparent bg-app-field px-4 py-2.5 text-sm leading-relaxed focus:border-brand focus:ring-0"></textarea>
                     </x-admin.field>
 
                     <div class="grid gap-5 sm:grid-cols-2">
@@ -29,14 +23,14 @@
                                        hint="Facultatif. Vide = signature par la promotion."
                                        :error="$errors->first('author')">
                             <input id="temoignage-auteur" type="text" wire:model.blur="author"
-                                   class="w-full rounded-md border-app-line bg-white px-3 py-2 text-sm focus:border-brand focus:ring-0">
+                                   class="w-full rounded-xl border-transparent bg-app-field px-4 py-2.5 text-sm focus:border-brand focus:ring-0">
                         </x-admin.field>
 
                         <x-admin.field label="Formation suivie" for="temoignage-formation"
                                        :error="$errors->first('program')">
                             <input id="temoignage-formation" type="text" wire:model.blur="program"
                                    placeholder="Comptabilité, Banque et Finance"
-                                   class="w-full rounded-md border-app-line bg-white px-3 py-2 text-sm focus:border-brand focus:ring-0">
+                                   class="w-full rounded-xl border-transparent bg-app-field px-4 py-2.5 text-sm focus:border-brand focus:ring-0">
                         </x-admin.field>
                     </div>
 
@@ -45,14 +39,14 @@
                                        :error="$errors->first('graduation_year')">
                             <input id="temoignage-annee" type="number" min="1990" max="{{ now()->year + 1 }}"
                                    wire:model.blur="graduation_year" placeholder="{{ now()->year }}"
-                                   class="w-full rounded-md border-app-line bg-white px-3 py-2 text-sm focus:border-brand focus:ring-0">
+                                   class="w-full rounded-xl border-transparent bg-app-field px-4 py-2.5 text-sm focus:border-brand focus:ring-0">
                         </x-admin.field>
 
                         <x-admin.field label="Ville" for="temoignage-ville"
                                        :error="$errors->first('location')">
                             <input id="temoignage-ville" type="text" wire:model.blur="location"
                                    placeholder="Brazzaville, Congo"
-                                   class="w-full rounded-md border-app-line bg-white px-3 py-2 text-sm focus:border-brand focus:ring-0">
+                                   class="w-full rounded-xl border-transparent bg-app-field px-4 py-2.5 text-sm focus:border-brand focus:ring-0">
                         </x-admin.field>
                     </div>
                 </div>
@@ -69,7 +63,7 @@
                     @if ($apercu)
                         <img src="{{ $apercu }}" alt="Aperçu de la photo"
                              class="aspect-square w-32 rounded-full border border-app-line object-cover">
-                        <button type="button" wire:click="removePhoto" wire:confirm="Retirer cette photo ?"
+                        <button type="button" wire:click="removePhoto" wire:confirm="Retirer cette photo ?|Le fichier sera supprimé tout de suite.|Retirer"
                                 class="block text-[13px] font-medium text-trend-down hover:underline">
                             Retirer la photo
                         </button>
@@ -100,7 +94,7 @@
                                    hint="Le plus petit nombre passe en premier."
                                    :error="$errors->first('position')">
                         <input id="temoignage-position" type="number" min="0" wire:model.blur="position"
-                               class="w-full rounded-md border-app-line bg-white px-3 py-2 text-sm focus:border-brand focus:ring-0">
+                               class="w-full rounded-xl border-transparent bg-app-field px-4 py-2.5 text-sm focus:border-brand focus:ring-0">
                     </x-admin.field>
                 </div>
             </x-admin.card>

@@ -13,7 +13,7 @@
                 type="search"
                 wire:model.live.debounce.300ms="search"
                 placeholder="Rechercher une filière…"
-                class="w-full rounded-full border-ink/20 bg-paper px-5 py-3 text-sm focus:border-accent focus:ring-0"
+                class="w-full rounded-full border-transparent bg-white px-5 py-3 text-sm focus:border-brand focus:ring-0"
             >
         </div>
 
@@ -22,7 +22,7 @@
             <select
                 id="filtre-statut"
                 wire:model.live="status"
-                class="rounded-full border-ink/20 bg-paper px-5 py-3 text-sm focus:border-accent focus:ring-0"
+                class="rounded-full border-transparent bg-white px-5 py-3 text-sm focus:border-brand focus:ring-0"
             >
                 <option value="">Tous les statuts</option>
                 <option value="published">Publiés</option>
@@ -31,10 +31,10 @@
         </div>
     </div>
 
-    <div class="overflow-hidden rounded-card border border-ink/10">
-        <div class="overflow-x-auto">
+    <div class="overflow-hidden rounded-card bg-white">
+        <div class="relative overflow-x-auto">
             <table class="w-full min-w-[52rem] text-left text-sm">
-                <thead class="bg-paper-warm text-xs uppercase tracking-[0.12em] text-ink/50">
+                <thead class="border-b border-app-line text-[13px] text-app-muted">
                     <tr>
                         <th scope="col" class="px-6 py-4 font-medium">Filière</th>
                         <th scope="col" class="px-6 py-4 font-medium">Pôle</th>
@@ -45,7 +45,7 @@
                     </tr>
                 </thead>
 
-                <tbody class="divide-y divide-ink/10">
+                <tbody class="divide-y divide-app-line">
                     @forelse ($projects as $project)
                         <tr wire:key="projet-{{ $project->id }}" class="hover:bg-paper-warm/50">
                             <td class="px-6 py-4">
@@ -53,7 +53,7 @@
                                     {{ $project->title }}
                                 </a>
                                 @if ($project->client)
-                                    <p class="text-xs text-ink/45">{{ $project->client }}</p>
+                                    <p class="text-xs text-ink-muted">{{ $project->client }}</p>
                                 @endif
                             </td>
                             <td class="px-6 py-4 text-ink/65">{{ $project->category?->name ?? '—' }}</td>
@@ -62,14 +62,14 @@
                                 <button
                                     type="button"
                                     wire:click="toggleFeatured({{ $project->id }})"
-                                    class="text-lg leading-none transition-colors {{ $project->is_featured ? 'text-accent' : 'text-ink/25 hover:text-ink/50' }}"
+                                    class="text-lg leading-none transition-colors {{ $project->is_featured ? 'text-accent' : 'text-ink/25 hover:text-ink-muted' }}"
                                     aria-pressed="{{ $project->is_featured ? 'true' : 'false' }}"
                                 >
                                     <span class="sr-only">Basculer la mise en avant de {{ $project->title }}</span>
                                     <span aria-hidden="true">{{ $project->is_featured ? '★' : '☆' }}</span>
                                 </button>
                             </td>
-                            <td class="px-6 py-4 text-ink/50">{{ $project->updated_at->diffForHumans() }}</td>
+                            <td class="px-6 py-4 text-ink-muted">{{ $project->updated_at->diffForHumans() }}</td>
                             <td class="px-6 py-4">
                                 <div class="flex items-center justify-end gap-4">
                                     <a href="{{ route('admin.projects.edit', $project) }}" class="link-underline text-ink/60 hover:text-ink">
@@ -78,7 +78,7 @@
                                     <button
                                         type="button"
                                         wire:click="delete({{ $project->id }})"
-                                        wire:confirm="Supprimer « {{ $project->title }} » ? Le projet sera retiré du site."
+                                        wire:confirm="Supprimer « {{ str_replace('|', '/', $project->title) }} » ?|La filière sera retirée du site."
                                         class="link-underline text-red-600 hover:text-red-700"
                                     >
                                         Supprimer
@@ -88,7 +88,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-16 text-center text-ink/50">
+                            <td colspan="6" class="px-6 py-16 text-center text-ink-muted">
                                 Aucune filière ne correspond à cette recherche.
                             </td>
                         </tr>

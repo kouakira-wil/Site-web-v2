@@ -1,15 +1,19 @@
 @props([
     'title' => null,
+    'icon' => null,
     'actions' => null,
-    'bodyClass' => 'p-5',
+    'bodyClass' => null,
 ])
 
-{{-- Carte du tableau de bord : fond blanc, filet fin, coins légèrement arrondis. --}}
-<section {{ $attributes->class(['overflow-hidden rounded-lg border border-app-line bg-app-card']) }}>
+{{-- Carte blanche très arrondie, sans filet : le fond gris suffit à la détacher. --}}
+<section {{ $attributes->class(['overflow-hidden rounded-card bg-app-card']) }}>
     @if ($title || $actions)
-        <header class="flex flex-wrap items-center justify-between gap-3 border-b border-app-line px-5 py-3.5">
+        <header class="flex flex-wrap items-center justify-between gap-3 px-6 pb-4 pt-5">
             @if ($title)
-                <h2 class="text-[15px] font-semibold">{{ $title }}</h2>
+                <h2 class="flex items-center gap-2 text-base font-semibold">
+                    @if ($icon)<x-admin.icon :name="$icon" class="h-5 w-5" />@endif
+                    {{ $title }}
+                </h2>
             @endif
 
             @if ($actions)
@@ -18,7 +22,7 @@
         </header>
     @endif
 
-    <div class="{{ $bodyClass }}">
+    <div class="{{ $bodyClass ?? ($title || $actions ? 'px-6 pb-6' : 'p-6') }}">
         {{ $slot }}
     </div>
 </section>

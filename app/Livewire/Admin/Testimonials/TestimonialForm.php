@@ -115,7 +115,7 @@ class TestimonialForm extends Component
         $this->testimonial = $testimonial->refresh();
         $this->reset('photo');
 
-        session()->flash('status', 'Témoignage enregistré.');
+        session()->flash('notify', 'Témoignage enregistré.');
 
         $this->redirectRoute('admin.testimonials.edit', $testimonial, navigate: true);
     }
@@ -129,6 +129,7 @@ class TestimonialForm extends Component
         Storage::disk('public')->delete($this->testimonial->photo);
         $this->testimonial->update(['photo' => null]);
         $this->testimonial->refresh();
+        $this->dispatch('notify', message: 'Photo retirée.');
     }
 
     public function render(): View

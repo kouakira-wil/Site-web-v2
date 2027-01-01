@@ -80,7 +80,7 @@ class TeamForm extends Component
             'email' => ['nullable', 'email', 'max:180'],
             'is_active' => ['boolean'],
             'position' => ['integer', 'min:0', 'max:9999'],
-            'socials.*' => ['nullable', 'url', 'max:255'],
+            'socials.*' => ['nullable', 'url:http,https', 'max:255'],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,avif', 'max:4096'],
         ];
     }
@@ -128,7 +128,7 @@ class TeamForm extends Component
         $this->member = $member->refresh();
         $this->reset('photo');
 
-        session()->flash('status', 'Membre enregistré.');
+        session()->flash('notify', 'Membre enregistré.');
 
         $this->redirectRoute('admin.team.edit', $member, navigate: true);
     }
@@ -142,6 +142,7 @@ class TeamForm extends Component
         Storage::disk('public')->delete($this->member->photo);
         $this->member->update(['photo' => null]);
         $this->member->refresh();
+        $this->dispatch('notify', message: 'Portrait retiré.');
     }
 
     public function render(): View

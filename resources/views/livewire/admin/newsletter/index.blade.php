@@ -18,7 +18,7 @@
                     @endunless
 
                     <x-admin.button variant="danger" wire:click="delete({{ $subscriber->id }})"
-                                    wire:confirm="Supprimer définitivement cette adresse ?">
+                                    wire:confirm="Supprimer cette adresse ?|Elle ne recevra plus la lettre d’information.">
                         Supprimer
                     </x-admin.button>
                 </div>

@@ -6,13 +6,12 @@
 ])
 
 {{--
-    En-tête de page du back-office : titre en capitales à gauche, fil d'Ariane
-    à droite, comme la maquette. Les actions passent sous le titre pour ne pas
+    En-tête de page du back-office : titre à gauche, fil d'Ariane à droite. Les actions passent sous le titre pour ne pas
     entrer en concurrence avec le fil d'Ariane.
 --}}
-<header class="mb-5">
+<header class="mb-6 px-1">
     <div class="flex flex-wrap items-center justify-between gap-3">
-        <h1 class="text-base font-semibold uppercase tracking-[0.04em]">{{ $title }}</h1>
+        <h1 class="text-2xl font-semibold">{{ $title }}</h1>
 
         @if ($breadcrumb !== [])
             <nav aria-label="Fil d’Ariane">
@@ -33,9 +32,9 @@
     </div>
 
     @if ($subtitle || isset($actions))
-        <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="mt-1.5 flex flex-wrap items-center justify-between gap-3">
             @if ($subtitle)
-                <p class="text-[13px] text-app-muted">{{ $subtitle }}</p>
+                <p class="text-sm text-app-muted">{{ $subtitle }}</p>
             @endif
 
             @if (isset($actions))
