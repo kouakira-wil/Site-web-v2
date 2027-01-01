@@ -134,3 +134,51 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Hors calque : ces classes sont posées par JavaScript, Tailwind les écarterait. */
+/* Zone de saisie de l'éditeur : proche du rendu de l'article en ligne. */
+.editeur-texte {
+    @apply min-h-[22rem] px-5 py-5 text-base leading-7 text-ink outline-none;
+}
+
+/* Le contour de saisie est porté par le bloc entier. */
+.editeur-texte:focus-visible {
+    outline: none;
+}
+
+.editeur-texte > * + * {
+    @apply mt-4;
+}
+
+.editeur-texte :is(h1, h2) {
+    @apply pt-2 text-2xl font-semibold;
+}
+
+.editeur-texte :is(h3, h4, h5, h6) {
+    @apply pt-1 text-lg font-semibold;
+}
+
+.editeur-texte ul {
+    @apply list-disc pl-6;
+}
+
+.editeur-texte ol {
+    @apply list-decimal pl-6;
+}
+
+.editeur-texte blockquote {
+    @apply rounded-xl bg-white px-5 py-4 italic;
+}
+
+.editeur-texte a {
+    @apply text-brand underline;
+}
+
+.editeur-texte hr {
+    @apply border-neutral-200;
+}
+
+.editeur-texte .is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    @apply pointer-events-none float-left h-0 text-ink-muted;
+}

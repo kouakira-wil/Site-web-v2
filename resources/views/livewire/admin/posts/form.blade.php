@@ -1,5 +1,5 @@
 <div>
-    <x-admin.heading :title="$pageTitle" :breadcrumb="['Administration' => route('admin.dashboard'), 'Actualités' => route('admin.posts.index'), $pageTitle => null]" subtitle="Le contenu accepte le Markdown ; le HTML brut est retiré au rendu.">
+    <x-admin.heading :title="$pageTitle" :breadcrumb="['Administration' => route('admin.dashboard'), 'Actualités' => route('admin.posts.index'), $pageTitle => null]">
         <x-slot:actions>
             <x-admin.button variant="ghost" :href="route('admin.posts.index')">Retour à la liste</x-admin.button>
             @if ($post?->exists && $post->isPublished())
@@ -30,11 +30,10 @@
                           class="w-full rounded-xl border-transparent bg-app-field px-4 py-3 text-sm focus:border-brand focus:ring-0"></textarea>
             </x-admin.field>
 
-            <x-admin.field label="Contenu" for="contenu-article"
-                           hint="Markdown : # Titre, **gras**, _italique_, - listes, [lien](url)."
+            <x-admin.field label="Contenu"
+                           hint="Sélectionnez un mot, puis choisissez sa mise en forme dans la barre."
                            :error="$errors->first('body')">
-                <textarea id="contenu-article" rows="22" wire:model.blur="body"
-                          class="w-full rounded-xl border-transparent bg-app-field px-4 py-3 font-mono text-sm leading-relaxed focus:border-brand focus:ring-0"></textarea>
+                <x-admin.editor model="body" label="Contenu" placeholder="Écrivez votre article…" />
             </x-admin.field>
         </div>
 

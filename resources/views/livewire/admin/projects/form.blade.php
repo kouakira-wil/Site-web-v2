@@ -30,11 +30,10 @@
                               class="w-full rounded-xl border-transparent bg-app-field px-4 py-3 text-sm focus:border-brand focus:ring-0"></textarea>
                 </x-admin.field>
 
-                <x-admin.field label="Description" for="description"
-                               hint="Markdown accepté : **gras**, _italique_, listes, titres. Le HTML brut est retiré."
+                <x-admin.field label="Description"
+                               hint="Sélectionnez un mot, puis choisissez sa mise en forme dans la barre."
                                :error="$errors->first('description')">
-                    <textarea id="description" rows="14" wire:model.blur="description"
-                              class="w-full rounded-xl border-transparent bg-app-field px-4 py-3 font-mono text-sm leading-relaxed focus:border-brand focus:ring-0"></textarea>
+                    <x-admin.editor model="description" label="Description" placeholder="Présentez la filière…" />
                 </x-admin.field>
             </div>
 
