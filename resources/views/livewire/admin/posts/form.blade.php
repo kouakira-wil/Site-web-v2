@@ -103,7 +103,6 @@
                 </x-admin.field>
             </div>
 
-            @if ($tags->isNotEmpty())
                 <fieldset class="space-y-4 rounded-card bg-white p-6">
                     <legend class="font-display text-xl">Étiquettes</legend>
                     <div class="space-y-3">
@@ -115,8 +114,15 @@
                             </label>
                         @endforeach
                     </div>
+
+                    <x-admin.field label="Ajouter une étiquette" for="nouvelle-etiquette" :error="$errors->first('newTag')">
+                        <div class="flex gap-2">
+                            <input id="nouvelle-etiquette" type="text" wire:model="newTag" wire:keydown.enter.prevent="addTag" maxlength="40"
+                                   class="min-w-0 flex-1 rounded-xl border-transparent bg-app-field px-4 py-2.5 text-sm focus:border-brand focus:ring-0">
+                            <x-admin.button variant="secondary" wire:click="addTag">Ajouter</x-admin.button>
+                        </div>
+                    </x-admin.field>
                 </fieldset>
-            @endif
 
             <div class="space-y-4 rounded-card bg-white p-6">
                 <h2 class="font-display text-xl">Couverture</h2>

@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Post;
+use App\Models\Tag;
 use Illuminate\Contracts\View\View;
 
 class PostController extends Controller
@@ -28,6 +29,16 @@ class PostController extends Controller
                 ->get(),
             'categories' => Category::query()->ofType(Category::TYPE_POST)->ordered()->get(),
         ]);
+    }
+
+    /** Les articles publiés qui portent une étiquette. */
+    public function tag(Tag $tag): View
+    {
+        $posts = $tag->posts()->published()->with('category')->latestFirst()->get();
+
+        abort_if($posts->isEmpty(), 404);
+
+        return view('site.posts.tag', ['tag' => $tag, 'posts' => $posts]);
     }
 
     public function show(Post $post): View

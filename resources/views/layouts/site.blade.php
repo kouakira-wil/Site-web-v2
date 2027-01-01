@@ -15,6 +15,10 @@
     <meta property="og:url" content="{{ url()->current() }}">
     @hasSection('og_image')
         <meta property="og:image" content="@yield('og_image')">
+        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:width" content="{{ App\Support\ShareImage::WIDTH }}">
+        <meta property="og:image:height" content="{{ App\Support\ShareImage::HEIGHT }}">
+        <meta property="og:image:alt" content="@yield('title', config('app.name'))">
         <meta name="twitter:card" content="summary_large_image">
     @else
         <meta name="twitter:card" content="summary">

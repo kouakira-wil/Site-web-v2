@@ -145,6 +145,16 @@ class ContactPageTest extends TestCase
         $this->assertSame([], $absents);
     }
 
+    public function test_every_field_appears_once_with_a_visible_label(): void
+    {
+        $bloc = $this->bloc();
+
+        foreach (['name' => 'nom', 'phone' => 'telephone', 'email' => 'email', 'subject' => 'sujet', 'message' => 'message'] as $champ => $id) {
+            $this->assertSame(1, substr_count($bloc, 'name="'.$champ.'"'), $champ);
+            $this->assertStringContainsString('<label class="contact-form__label" for="contact-'.$id.'">', $bloc);
+        }
+    }
+
     public function test_the_fields_speak_french(): void
     {
         $this->assertStringNotContainsString('Your ', $this->bloc());

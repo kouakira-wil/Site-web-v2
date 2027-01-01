@@ -3,6 +3,9 @@
 @section('title', $project->title.' — '.config('app.name'))
 @section('meta_description', $project->excerpt ?? 'Filière enseignée à l’ESCAT.')
 @section('og_type', 'article')
+@if ($apercu = App\Support\ShareImage::url($project->cover_image))
+    @section('og_image', $apercu)
+@endif
 @section('smooth_class', 'z-index-3')
 @section('main_class', 'bg-neutral-0 sd3-page')
 

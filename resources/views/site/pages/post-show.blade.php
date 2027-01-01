@@ -84,6 +84,17 @@
 
                                     <x-site.gallery :images="$post->images" :label="'Galerie de l’actualité : '.$post->title" />
 
+                                    @if ($post->tags->isNotEmpty())
+                                        <div class="article-etiquettes">
+                                            <h2 class="article-etiquettes__titre">Étiquettes</h2>
+                                            <ul>
+                                                @foreach ($post->tags->sortBy('name') as $etiquette)
+                                                    <li><a href="{{ route('posts.tag', $etiquette) }}">{{ $etiquette->name }}</a></li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                    @endif
+
                                     {{--
                                         Rubriques et navigation restent dans la colonne de
                                         l'article : hors de celle-ci, ce sont des éléments

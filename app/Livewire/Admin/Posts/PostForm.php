@@ -40,6 +40,8 @@ class PostForm extends Component
     /** @var array<int, int> */
     public array $selectedTags = [];
 
+    public string $newTag = '';
+
     public ?TemporaryUploadedFile $cover = null;
 
     /**
@@ -139,6 +141,22 @@ class PostForm extends Component
         session()->flash('notify', 'Actualité enregistrée.');
 
         $this->redirectRoute('admin.posts.edit', $post, navigate: true);
+    }
+
+    /** Ajoute une étiquette sans quitter l'article ; déjà connue, elle est juste cochée. */
+    public function addTag(): void
+    {
+        $this->newTag = trim($this->newTag);
+        $tag = Tag::query()->where('name', $this->newTag)->first();
+
+        if ($tag === null) {
+            $this->validate(['newTag' => Tag::nameRules()], [], ['newTag' => 'nom']);
+            $tag = Tag::query()->create(['name' => $this->newTag]);
+        }
+
+        $this->selectedTags = array_values(array_unique([...array_map(intval(...), $this->selectedTags), $tag->id]));
+        $this->reset('newTag');
+        $this->resetValidation('newTag');
     }
 
     public function removeImage(int $imageId): void

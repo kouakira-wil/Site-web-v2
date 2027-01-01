@@ -22,6 +22,7 @@ use App\Livewire\Admin\Posts\PostForm;
 use App\Livewire\Admin\Posts\PostIndex;
 use App\Livewire\Admin\Projects\ProjectForm;
 use App\Livewire\Admin\Projects\ProjectIndex;
+use App\Livewire\Admin\Tags\TagIndex;
 use App\Livewire\Admin\Team\TeamForm;
 use App\Livewire\Admin\Team\TeamIndex;
 use App\Livewire\Admin\Testimonials\TestimonialForm;
@@ -53,6 +54,7 @@ Route::middleware(CachePublicPage::class)->group(function (): void {
     Route::get('/filiere/{project:slug}', [ProjectController::class, 'show'])->name('projects.show');
 
     Route::get('/journal', [PostController::class, 'index'])->name('posts.index');
+    Route::get('/journal/etiquette/{tag:slug}', [PostController::class, 'tag'])->name('posts.tag');
     Route::get('/journal/{post:slug}', [PostController::class, 'show'])->name('posts.show');
 
     Route::get('/admission', AdmissionController::class)->name('admission');
@@ -102,6 +104,7 @@ Route::middleware([
     Route::get('/projets/{project}/edition', ProjectForm::class)->name('projects.edit');
 
     Route::get('/articles', PostIndex::class)->name('posts.index');
+    Route::get('/articles/etiquettes', TagIndex::class)->name('posts.tags');
     Route::get('/articles/nouveau', PostForm::class)->name('posts.create');
     Route::get('/articles/{post}/edition', PostForm::class)->name('posts.edit');
 

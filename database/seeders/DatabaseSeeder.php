@@ -264,7 +264,7 @@ Professionnels en poste souhaitant évoluer',
 
     private function seedActualites(User $admin): void
     {
-        $categories = collect(['Vie de l’école', 'Événements', 'Orientation'])
+        $categories = collect(['Soutenances', 'Événements', 'Orientation'])
             ->map(fn (string $name, int $index): Category => Category::query()->create([
                 'name' => $name,
                 'type' => Category::TYPE_POST,

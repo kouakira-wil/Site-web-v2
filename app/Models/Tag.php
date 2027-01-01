@@ -8,6 +8,7 @@ use App\Models\Concerns\HasSlug;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Validation\Rule;
 
 class Tag extends Model
 {
@@ -18,6 +19,14 @@ class Tag extends Model
         'name',
         'slug',
     ];
+
+    /**
+     * @return array<int, mixed>
+     */
+    public static function nameRules(?self $ignore = null): array
+    {
+        return ['required', 'string', 'max:40', Rule::unique('tags', 'name')->ignore($ignore?->getKey())];
+    }
 
     public function slugSourceColumn(): string
     {

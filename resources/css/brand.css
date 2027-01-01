@@ -67,6 +67,12 @@
      * `survol`  : la même, au survol.
      * `flottante` : carte qui chevauche une image ou un fond.
      */
+    /* Voile des bandeaux : l'ombre reste derrière le texte, la photo se voit à droite. */
+    --escat-voile:
+        linear-gradient(90deg, rgba(12, 13, 16, 0.68) 0%, rgba(12, 13, 16, 0.42) 45%, rgba(12, 13, 16, 0) 80%),
+        linear-gradient(180deg, rgba(12, 13, 16, 0.12) 0%, rgba(12, 13, 16, 0.16) 50%, rgba(12, 13, 16, 0.5) 100%);
+    /* Bleu de marque éclairci : le bleu plein ne se lit pas sur une photo. */
+    --escat-accent-sur-photo: #B4C3FF;
     --escat-ombre-posee: 0 2px 4px rgba(12, 13, 16, 0.04), 0 8px 24px rgba(12, 13, 16, 0.06);
     --escat-ombre-survol: 0 4px 8px rgba(12, 13, 16, 0.06), 0 16px 40px rgba(12, 13, 16, 0.10);
     --escat-ombre-flottante: 0 20px 48px rgba(12, 13, 16, 0.14);
@@ -454,9 +460,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background:
-        linear-gradient(180deg, rgba(12, 13, 16, 0.35) 0%, rgba(12, 13, 16, 0.55) 42%, rgba(12, 13, 16, 0.92) 100%),
-        linear-gradient(90deg, rgba(12, 13, 16, 0.55) 0%, transparent 55%);
+    background: var(--escat-voile);
 }
 
 /*
@@ -3647,5 +3651,384 @@ a.at-megamenu-title-wrap:focus-visible .at-megamenu-title {
     .article-texte .post-body :is(h1, h2) {
         margin-top: 30px;
         font-size: 20px;
+    }
+}
+
+/*
+ * Bandeaux des pages intérieures. Le gabarit assombrissait la photo deux fois
+ * (opacité de 55 %, puis voile jusqu'à 92 %) : on ne la distinguait plus.
+ */
+.sd3-hero__media img {
+    opacity: 1;
+}
+
+.sd3-hero__veil {
+    background: var(--escat-voile);
+}
+
+.sd3-hero .sd3-hero__kicker,
+.sd3-hero .sd3-hero__line--accent {
+    color: var(--escat-accent-sur-photo);
+}
+
+.sd3-hero .sd3-hero__lead,
+.sd3-hero .sd3-hero__tags li,
+.sd3-hero__chrome .sd3-crumb,
+.sd3-hero__chrome .sd3-crumb a {
+    color: #fff;
+}
+
+.sd3-hero .sd3-hero__tags li {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(12, 13, 16, 0.45);
+}
+
+.sd3-hero__core,
+.sd3-hero__chrome,
+.at-hero-content {
+    text-shadow: 0 1px 12px rgba(12, 13, 16, 0.45);
+}
+
+.sd3-hero__core .at-btn,
+.at-hero-content .at-btn {
+    text-shadow: none;
+}
+
+/* Sur téléphone, le texte occupe toute la largeur : l'ombre monte du bas. */
+@media (max-width: 767px) {
+    :root {
+        --escat-voile: linear-gradient(180deg, rgba(12, 13, 16, 0.22) 0%, rgba(12, 13, 16, 0.42) 45%, rgba(12, 13, 16, 0.68) 100%);
+    }
+}
+
+/*
+ * Page Contact : coordonnées à gauche sur fond de marque, formulaire à droite
+ * dans une carte de même hauteur, réseaux en une rangée dessous.
+ */
+.contact-page {
+    padding: 96px 0;
+}
+
+.contact-grille {
+    display: grid;
+    gap: 24px;
+}
+
+.contact-panneau,
+.contact-carte {
+    padding: 48px;
+}
+
+.contact-panneau {
+    display: flex;
+    flex-direction: column;
+    background: var(--escat-brand);
+    color: #fff;
+}
+
+.contact-carte {
+    background: var(--escat-surface);
+    border: 1px solid var(--escat-bordure);
+}
+
+.contact-panneau__titre,
+.contact-carte__titre {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 2.4vw, 34px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+.contact-panneau__titre {
+    color: #fff;
+}
+
+.contact-panneau__intro,
+.contact-carte__intro {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.contact-panneau__intro {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.contact-carte__intro {
+    margin-bottom: 32px;
+    color: var(--escat-texte-doux);
+}
+
+.contact-infos {
+    margin: 32px 0;
+}
+
+.contact-infos > div {
+    padding: 18px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.contact-infos dt {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.contact-infos dd {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+}
+
+.contact-infos a {
+    color: inherit;
+}
+
+.contact-infos a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.contact-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    margin-top: auto;
+    padding: 12px 20px;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--escat-brand);
+    transition: background-color 0.2s ease;
+}
+
+.contact-whatsapp:hover {
+    background: #E9EDFF;
+    color: var(--escat-brand);
+}
+
+.contact-panneau a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.contact-form__label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--escat-titre);
+}
+
+.contact-form__label span {
+    font-weight: 400;
+    color: var(--escat-texte-discret);
+}
+
+.contact-form__champ {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 16px;
+    border: 1px solid #C4C9D2;
+    border-radius: 0;
+    background: var(--escat-surface);
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--escat-titre);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-form__champ--long {
+    min-height: 168px;
+    resize: vertical;
+}
+
+.contact-form__champ:focus {
+    outline: none;
+    border-color: var(--escat-brand);
+    box-shadow: 0 0 0 3px rgba(38, 70, 208, 0.16);
+}
+
+.contact-form__champ[aria-invalid="true"] {
+    border-color: var(--escat-erreur);
+}
+
+/* L'erreur se loge sous le champ, dans une place réservée d'avance. */
+.contact-form .sec-4-about-form__field {
+    padding-bottom: 32px;
+}
+
+.contact-form .contact-erreur {
+    bottom: 8px;
+}
+
+.contact-form .at-btn {
+    font-family: inherit;
+}
+
+.contact-form .contact-aide {
+    color: var(--escat-texte-discret);
+}
+
+.contact-form__envoi {
+    display: grid;
+    gap: 18px;
+    justify-items: start;
+    margin-top: 8px;
+}
+
+.contact-suivre {
+    margin-top: 64px;
+}
+
+.contact-suivre__titre {
+    margin: 0 0 20px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.contact-suivre__liste {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contact-suivre__liste a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    padding: 14px 20px;
+    border: 1px solid var(--escat-bordure);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--escat-titre);
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-suivre__liste a:hover,
+.contact-suivre__liste a:focus-visible {
+    border-color: var(--escat-brand);
+    color: var(--escat-accent-texte);
+}
+
+@media (min-width: 576px) {
+    .contact-form__rangee {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 24px;
+    }
+
+    .contact-suivre__liste {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .contact-grille {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    }
+
+    .contact-suivre__liste {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .contact-page {
+        padding: 48px 0 56px;
+    }
+
+    .contact-panneau,
+    .contact-carte {
+        padding: 28px 20px;
+    }
+
+    .contact-infos {
+        margin: 24px 0;
+    }
+
+    .contact-suivre {
+        margin-top: 40px;
+    }
+}
+
+/* Étiquettes d'un article, puis page des articles d'une étiquette. */
+.article-etiquettes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: 48px;
+}
+
+.article-etiquettes + .article-rubriques {
+    margin-top: 32px;
+}
+
+.article-texte .article-etiquettes__titre {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--escat-titre);
+}
+
+.article-etiquettes ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.article-etiquettes a {
+    display: block;
+    padding: 8px 14px;
+    background: rgba(38, 70, 208, 0.08);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--escat-accent-texte);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.article-etiquettes a:hover,
+.article-etiquettes a:focus-visible {
+    background: var(--escat-brand);
+    color: #fff;
+}
+
+.etiquette-page {
+    padding: 80px 0 100px;
+}
+
+.etiquette-page__retour {
+    display: inline-block;
+    margin-top: 48px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--escat-accent-texte);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+    .etiquette-page {
+        padding: 48px 0 64px;
     }
 }
