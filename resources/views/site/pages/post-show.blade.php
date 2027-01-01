@@ -72,7 +72,7 @@
                                     <img src="{{ $post->coverUrl() }}" class="article-couverture" width="1200" height="800" alt="{{ $post->title }}">
                                 </div>
                             @endif
-                            <div class="article-colonne">
+                            <div @class(['article-colonne', 'pt-40' => ! $post->coverUrl()])>
                                 <div class="content article-texte">
                                     @if ($post->excerpt)
                                         <p class="article-texte__chapo">{{ App\Support\ArticleBody::insecables($post->excerpt) }}</p>

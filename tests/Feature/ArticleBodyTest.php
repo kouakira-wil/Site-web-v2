@@ -45,6 +45,26 @@ final class ArticleBodyTest extends TestCase
         $this->assertStringEndsWith("<p class=\"article-texte__signature\">ESCAT\u{00A0}: une référence.</p>", $html);
     }
 
+    public function test_every_way_of_writing_the_closing_line_gives_the_same_signature(): void
+    {
+        foreach (['**ESCAT, demain.**', '*ESCAT, demain.*', '***ESCAT, demain.***', 'ESCAT, demain.'] as $fin) {
+            $this->assertSame(
+                "<p>Texte.</p>\n<p class=\"article-texte__signature\">ESCAT, demain.</p>",
+                (string) ArticleBody::toHtml("Texte.\n\n".$fin),
+            );
+        }
+    }
+
+    public function test_names_weigh_the_same_in_every_list(): void
+    {
+        $this->assertSame((string) ArticleBody::toHtml('• Un Nom (CBF3)'), (string) ArticleBody::toHtml('- **Un Nom** (CBF3)'));
+    }
+
+    public function test_a_bold_line_ending_with_a_forced_break_is_still_a_heading(): void
+    {
+        $this->assertSame("<h2>Titre</h2>\n<p>Suite.</p>", (string) ArticleBody::toHtml("**Titre**  \nSuite."));
+    }
+
     public function test_lists_from_the_editor_are_left_alone_and_raw_html_is_removed(): void
     {
         $html = (string) ArticleBody::toHtml("- a\n  - b\n- c\n\n1. x\n2. y\n\n> cite\n\n<script>alert(1)</script>");

@@ -22,13 +22,19 @@ final class ArticleBody
     /** Liste, citation, titre, tableau, code ou ligne en retrait : syntaxe Markdown à ne pas séparer. */
     private const LIGNE_MARKDOWN = '/^(\s|[-*+]\s|\d+[.)]\s|[>#|`~=]|-{3})/u';
 
+    /** Dernier paragraphe : tout en gras ou en italique, ou une courte devise qui commence par ESCAT. */
+    private const SIGNATURE = '#<p>(?:<(?:strong|em)>){1,2}([^<]+)(?:</(?:strong|em)>){1,2}</p>$|<p>(ESCAT[^<]{0,150})</p>$#u';
+
+    /** « Nom (filière) » dans une liste : même graisse dans tous les articles. */
+    private const NOM_EN_GRAS = '#<li><strong>([^<]+)</strong>(\s*\([^<)]+\))</li>#u';
+
     private const PARAGRAPHE_EN_GRAS = '#<p><strong>([^<]+)</strong></p>#u';
 
     public static function toHtml(?string $markdown): HtmlString
     {
         $html = trim((string) Markdown::toHtml(self::structurer(self::insecables((string) $markdown))));
 
-        return new HtmlString(self::distinguerIntertitres($html));
+        return new HtmlString(self::unifier($html));
     }
 
     /** Espaces insécables du français : « : » ou « ? » ne passent jamais seuls à la ligne. */
@@ -55,7 +61,11 @@ final class ArticleBody
                 $lignes[] = '';
             }
 
-            $lignes[] = $nature === 'puce' ? preg_replace(self::PUCE, '- ', $ligne) : $ligne;
+            $lignes[] = match ($nature) {
+                'puce' => preg_replace(self::PUCE, '- ', $ligne),
+                'intertitre' => trim($ligne),
+                default => $ligne,
+            };
             $precedente = $nature;
         }
 
@@ -77,14 +87,18 @@ final class ArticleBody
     }
 
     /** Un paragraphe entièrement en gras est un intertitre, ou la signature s'il clôt le texte. */
-    private static function distinguerIntertitres(string $html): string
+    private static function unifier(string $html): string
     {
         $html = (string) preg_replace(
-            '#<p><strong>([^<]+)</strong></p>$#u',
-            '<p class="article-texte__signature">$1</p>',
+            self::SIGNATURE,
+            '<p class="article-texte__signature">$1$2</p>',
             $html,
         );
 
-        return (string) preg_replace(self::PARAGRAPHE_EN_GRAS, '<h2>$1</h2>', $html);
+        return (string) preg_replace(
+            [self::NOM_EN_GRAS, self::PARAGRAPHE_EN_GRAS],
+            ['<li>$1$2</li>', '<h2>$1</h2>'],
+            $html,
+        );
     }
 }
