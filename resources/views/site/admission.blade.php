@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', 'Admission — '.config('app.name'))
+@section('title', 'Admission - '.config('app.name'))
 @section('meta_description', 'Conditions d’accès aux cycles de l’ESCAT, étapes du dossier, programmes et réponses aux questions fréquentes.')
 @section('smooth_class', 'z-index-3')
 @section('main_class', 'bg-neutral-0 sd3-page')

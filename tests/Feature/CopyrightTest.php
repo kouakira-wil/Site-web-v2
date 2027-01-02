@@ -76,7 +76,7 @@ class CopyrightTest extends TestCase
         Carbon::setTestNow(Carbon::parse('2031-06-15 12:00:00', 'UTC'));
         config(['ecole.annee_creation' => 2024]);
 
-        $this->assertStringContainsString('2024–2031', $this->get('/')->assertOk()->getContent());
+        $this->assertStringContainsString('2024-2031', $this->get('/')->assertOk()->getContent());
     }
 
     public function test_the_first_year_shows_alone(): void
@@ -88,7 +88,7 @@ class CopyrightTest extends TestCase
         $contenu = $this->get('/')->assertOk()->getContent();
 
         $this->assertStringContainsString('>2031</time>', $contenu);
-        $this->assertStringNotContainsString('2031–2031', $contenu);
+        $this->assertStringNotContainsString('2031-2031', $contenu);
     }
 
     protected function tearDown(): void

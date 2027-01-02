@@ -68,7 +68,7 @@ class PageHeaderSchemaTest extends TestCase
     {
         // Le même champ `title` ne désigne pas la même chose partout.
         Livewire::test(PageHeaderForm::class, ['header' => $this->bloc('home.hero')])
-            ->assertSee('Titre — première ligne');
+            ->assertSee('Titre - première ligne');
 
         Livewire::test(PageHeaderForm::class, ['header' => $this->bloc('admission.criteres.2')])
             ->assertSee('Intitulé du volet');

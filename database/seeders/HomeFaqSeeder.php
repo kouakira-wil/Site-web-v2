@@ -23,7 +23,7 @@ class HomeFaqSeeder extends Seeder
         $blocs = [
             [
                 'key' => 'home.faq.contact',
-                'label' => 'FAQ — carte de contact',
+                'label' => 'FAQ - carte de contact',
                 'position' => 81,
                 'title' => 'Une question sans réponse ? Écrivez-nous.',
                 'intro' => 'Le service des admissions vous répond',
@@ -32,21 +32,21 @@ class HomeFaqSeeder extends Seeder
             ],
             [
                 'key' => 'home.faq.1',
-                'label' => 'FAQ — première question',
+                'label' => 'FAQ - première question',
                 'position' => 82,
                 'title' => 'Comment soumettre un dossier ?',
                 'body' => 'Le dossier se dépose au secrétariat de l’école ou se transmet par e-mail à infos@escat.org : pièce d’identité, relevés de notes et dernier diplôme obtenu. Un conseiller revient vers vous pour l’entretien d’orientation.',
             ],
             [
                 'key' => 'home.faq.2',
-                'label' => 'FAQ — deuxième question',
+                'label' => 'FAQ - deuxième question',
                 'position' => 83,
                 'title' => 'Quels sont les délais d’inscription ?',
                 'body' => 'Les inscriptions ouvrent avant chaque rentrée et se poursuivent jusqu’au remplissage des effectifs. Déposer son dossier tôt donne accès à un plus grand choix de filières.',
             ],
             [
                 'key' => 'home.faq.3',
-                'label' => 'FAQ — troisième question',
+                'label' => 'FAQ - troisième question',
                 'position' => 84,
                 'title' => 'Peut-on régler la scolarité en plusieurs fois ?',
                 'body' => 'Oui, un échelonnement est possible. Les modalités se fixent avec le service comptable au moment de l’inscription.',

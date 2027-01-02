@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', ($terme !== '' ? 'Recherche : '.$terme : 'Recherche').' — '.config('app.name'))
+@section('title', ($terme !== '' ? 'Recherche : '.$terme : 'Recherche').' - '.config('app.name'))
 @section('meta_description', 'Rechercher une filière, une actualité ou un membre de l’équipe sur le site de l’ESCAT.')
 @section('smooth_class', 'z-index-3')
 @section('main_class', 'bg-neutral-0 sd3-page')
@@ -72,7 +72,7 @@
                                     <span class="search-page__item-title">{{ $actualite->title }}</span>
                                     <span class="search-page__item-text">
                                         <time datetime="{{ $actualite->published_at?->toDateString() }}">{{ $actualite->published_at?->translatedFormat('d F Y') }}</time>
-                                        @if (filled($actualite->excerpt)) — {{ Str::limit($actualite->excerpt, 130) }} @endif
+                                        @if (filled($actualite->excerpt)) - {{ Str::limit($actualite->excerpt, 130) }} @endif
                                     </span>
                                 </a>
                             </li>

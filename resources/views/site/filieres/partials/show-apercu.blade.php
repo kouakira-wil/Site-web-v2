@@ -16,7 +16,7 @@
                                     <span class="sd3-out__unit">filière{{ $poleCount > 1 ? 's' : '' }} dans le pôle</span>
                                 </li>
                                 <li class="sd3-out__metric sd3-out__metric--accent" data-sd3-out-card>
-                                    <span class="sd3-out__num">{{ $project->cycles->last()?->short_label ?? '—' }}</span>
+                                    <span class="sd3-out__num">{{ $project->cycles->last()?->short_label ?? '-' }}</span>
                                     <span class="sd3-out__unit">niveau le plus élevé</span>
                                 </li>
                             </ul>
@@ -28,4 +28,4 @@
                     </div>
                 </section>
 
-                <!-- SD3 — Runway timeline (sticky + progress line) -->
+                <!-- SD3 - Runway timeline (sticky + progress line) -->

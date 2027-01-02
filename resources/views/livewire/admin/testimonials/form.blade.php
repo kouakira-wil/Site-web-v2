@@ -72,7 +72,7 @@
                     @endif
 
                     <x-admin.field label="Téléverser" for="temoignage-photo"
-                                   hint="JPG, PNG, WebP ou AVIF — 4 Mo maximum."
+                                   hint="JPG, PNG, WebP ou AVIF - 4 Mo maximum."
                                    :error="$errors->first('photo')">
                         <input id="temoignage-photo" type="file" accept="image/*" wire:model="photo"
                                class="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-brand file:px-4 file:py-2 file:text-sm file:text-white hover:file:bg-brand-dark">

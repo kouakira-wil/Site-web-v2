@@ -47,7 +47,7 @@ class AboutIntroSeeder extends Seeder
             ],
             [
                 'key' => 'ecole.presentation.1',
-                'label' => 'Présentation — premier argument',
+                'label' => 'Présentation - premier argument',
                 'position' => 1,
                 'title' => 'Exigence académique',
                 'intro' => 'Des programmes construits avec les entreprises du secteur, revus à chaque rentrée.',
@@ -55,7 +55,7 @@ class AboutIntroSeeder extends Seeder
             ],
             [
                 'key' => 'ecole.presentation.2',
-                'label' => 'Présentation — second argument',
+                'label' => 'Présentation - second argument',
                 'position' => 2,
                 'title' => 'Insertion professionnelle',
                 'intro' => 'Stages encadrés, ateliers et réseau d’anciens accompagnent chaque étudiant jusqu’à l’emploi.',

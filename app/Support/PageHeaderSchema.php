@@ -25,7 +25,7 @@ final class PageHeaderSchema
         'label' => ['Libellé', 'Le nom du bloc dans la liste du back-office.'],
         'eyebrow' => ['Surtitre', 'Petite mention au-dessus du titre.'],
         'title' => ['Titre', null],
-        'title_accent' => ['Titre — seconde ligne', 'Affichée en couleur d’accent. Vide : titre sur une seule ligne.'],
+        'title_accent' => ['Titre - seconde ligne', 'Affichée en couleur d’accent. Vide : titre sur une seule ligne.'],
         'title_variants' => ['Variantes du titre', 'Une par ligne. La seconde ligne défile entre ces variantes. Vide ou une seule ligne : titre immobile.'],
         'intro' => ['Accroche', 'Paragraphe court sous le titre.'],
         'body' => ['Texte long', 'Laissez une ligne vide entre deux paragraphes.'],
@@ -33,7 +33,7 @@ final class PageHeaderSchema
         'cta_url' => ['Lien du bouton', 'Par exemple /contact.'],
         'tags' => ['Étiquettes', 'Une par ligne.'],
         'icon' => ['Pictogramme', null],
-        'image' => ['Visuel de fond', 'JPG, PNG, WebP ou AVIF — 4 Mo maximum.'],
+        'image' => ['Visuel de fond', 'JPG, PNG, WebP ou AVIF - 4 Mo maximum.'],
         'image_secondary' => ['Seconde photo', 'Superposée à la première. Facultative.'],
     ];
 
@@ -75,8 +75,8 @@ final class PageHeaderSchema
     private const BLOCS = [
         'home.hero' => [
             'eyebrow' => ['Surtitre', 'La ligne en italique au-dessus du titre.'],
-            'title' => ['Titre — première ligne', 'Reste fixe pendant le défilement.'],
-            'title_accent' => ['Titre — seconde ligne', 'Affichée quand aucune variante n’est saisie.'],
+            'title' => ['Titre - première ligne', 'Reste fixe pendant le défilement.'],
+            'title_accent' => ['Titre - seconde ligne', 'Affichée quand aucune variante n’est saisie.'],
             'title_variants',
             'cta_label' => ['Libellé du premier bouton', 'Le second bouton, « Prendre une préinscription », est fixe.'],
             'label',
@@ -104,8 +104,8 @@ final class PageHeaderSchema
         'home.portfolio' => [
             'eyebrow' => ['Surtitre', 'La mention en majuscules au-dessus du titre.'],
             'icon' => ['Pictogramme du surtitre', 'Petite icône devant la mention.'],
-            'title' => ['Titre — début', 'Reste en noir.'],
-            'title_accent' => ['Titre — suite en couleur', 'La fin du titre, reprise en bleu.'],
+            'title' => ['Titre - début', 'Reste en noir.'],
+            'title_accent' => ['Titre - suite en couleur', 'La fin du titre, reprise en bleu.'],
             'intro' => ['Accroche', 'La phrase en gras sous le titre.'],
             'body' => ['Paragraphe', 'Le texte détaillé, présenté avec un filet à gauche.'],
             'cta_label' => ['Libellé du bouton', 'Vide : pas de bouton.'],
@@ -352,7 +352,7 @@ final class PageHeaderSchema
         // Étapes du cursus : ecole.parcours.1 à .4
         if (str_starts_with($header->key, 'ecole.parcours.')) {
             return [
-                'eyebrow' => ['Intitulé du cycle', 'La ligne au-dessus du titre, par exemple « Licence — BAC +3 ».'],
+                'eyebrow' => ['Intitulé du cycle', 'La ligne au-dessus du titre, par exemple « Licence - BAC +3 ».'],
                 'title' => ['Titre de l’étape', null],
                 'intro' => ['Texte de l’étape', 'Une ou deux phrases.'],
                 'cta_url' => ['Lien de la flèche', 'Par exemple /filieres.'],

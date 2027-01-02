@@ -6,7 +6,7 @@
     $resume = $post->excerpt ?: Str::limit(App\Support\Markdown::toPlainText($post->body), 160);
 @endphp
 
-@section('title', $post->title.' — '.config('app.name'))
+@section('title', $post->title.' - '.config('app.name'))
 @section('meta_description', $resume ?: 'Actualité de l’ESCAT.')
 @section('og_type', 'article')
 @if ($apercu)

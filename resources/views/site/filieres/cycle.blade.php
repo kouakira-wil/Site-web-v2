@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', $cycle->name.' — '.config('app.name'))
+@section('title', $cycle->name.' - '.config('app.name'))
 @section('meta_description', 'Les filières de l’ESCAT ouvertes en '.$cycle->name.'.')
 @section('smooth_class', 'z-index-3')
 @section('main_class', 'bg-neutral-0 sd3-page')

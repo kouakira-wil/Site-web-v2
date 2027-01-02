@@ -56,7 +56,7 @@
                                     <p class="text-xs text-ink-muted">{{ $project->client }}</p>
                                 @endif
                             </td>
-                            <td class="px-6 py-4 text-ink/65">{{ $project->category?->name ?? '—' }}</td>
+                            <td class="px-6 py-4 text-ink/65">{{ $project->category?->name ?? '-' }}</td>
                             <td class="px-6 py-4"><x-admin.status-pill :status="$project->status" /></td>
                             <td class="px-6 py-4">
                                 <button

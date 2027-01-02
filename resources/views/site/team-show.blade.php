@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', $member->name.' — '.config('app.name'))
+@section('title', $member->name.' - '.config('app.name'))
 @section('meta_description', $member->role.' à l’ESCAT, '.config('app.name').'.')
 @section('smooth_class', 'z-index-3')
 @section('main_class', 'bg-neutral-0 sd3-page')

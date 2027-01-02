@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', 'Filières et parcours — '.config('app.name'))
+@section('title', 'Filières et parcours - '.config('app.name'))
 @section('meta_description', 'Découvrez les filières de l’ESCAT : réseaux, informatique, électromécanique, comptabilité, banque et finance.')
 @section('smooth_class', 'z-index-3')
 @section('main_class', 'bg-neutral-0 sd3-page')

@@ -29,7 +29,7 @@ class HomeAboutSeeder extends Seeder
             ],
             [
                 'key' => 'home.about.1',
-                'label' => 'À propos — argument',
+                'label' => 'À propos - argument',
                 'group' => 'accueil',
                 'position' => 21,
                 'title' => 'Insertion professionnelle',

@@ -42,9 +42,9 @@ class AdmissionBackOfficeTest extends TestCase
     {
         Livewire::test(PageHeaderIndex::class)
             ->assertSee('Page Admission')
-            ->assertSee('Critères — conditions générales')
-            ->assertSee('Processus — étape 1')
-            ->assertSee('FAQ — question 1');
+            ->assertSee('Critères - conditions générales')
+            ->assertSee('Processus - étape 1')
+            ->assertSee('FAQ - question 1');
     }
 
     public function test_the_summary_no_longer_offers_the_team_page(): void

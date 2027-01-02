@@ -49,10 +49,10 @@
                                     {{ $post->author?->name ?? 'Auteur inconnu' }} · {{ $post->reading_minutes }} min
                                 </p>
                             </td>
-                            <td class="px-6 py-4 text-ink/65">{{ $post->category?->name ?? '—' }}</td>
+                            <td class="px-6 py-4 text-ink/65">{{ $post->category?->name ?? '-' }}</td>
                             <td class="px-6 py-4"><x-admin.status-pill :status="$post->status" /></td>
                             <td class="px-6 py-4 text-ink-muted">
-                                {{ $post->published_at?->translatedFormat('d M Y') ?? '—' }}
+                                {{ $post->published_at?->translatedFormat('d M Y') ?? '-' }}
                             </td>
                             <td class="px-6 py-4">
                                 <div class="flex items-center justify-end gap-4">

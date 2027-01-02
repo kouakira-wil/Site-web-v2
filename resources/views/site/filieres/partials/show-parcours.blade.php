@@ -25,4 +25,4 @@
                     </div>
                 </section>
 
-                <!-- SD3 — Offer tracks stack scroll -->
+                <!-- SD3 - Offer tracks stack scroll -->

@@ -38,29 +38,29 @@ class AdmissionSeeder extends Seeder
     private function criteres(): void
     {
         $this->poser('admission.criteres', [
-            'label' => 'Critères — en-tête',
+            'label' => 'Critères - en-tête',
             'title' => 'Critères et Processus d’Admission',
             'intro' => 'Découvrez les conditions d’accès à nos formations et suivez les étapes pour postuler en toute simplicité.',
         ], 10);
 
         $blocs = [
             [
-                'label' => 'Critères — conditions générales',
+                'label' => 'Critères - conditions générales',
                 'title' => 'Conditions Générales d’Inscription',
                 'body' => "Le dossier se dépose au secrétariat de l’école ou se transmet par e-mail à infos@escat.org.\n\nIl comprend une pièce d’identité, les relevés de notes et le dernier diplôme obtenu. Un conseiller revient ensuite vers le candidat pour l’entretien d’orientation.",
             ],
             [
-                'label' => 'Critères — CAP',
+                'label' => 'Critères - CAP',
                 'title' => 'CAP (Certificat d’Aptitude Professionnelle)',
                 'body' => '',
             ],
             [
-                'label' => 'Critères — Licence',
+                'label' => 'Critères - Licence',
                 'title' => 'Licence (BAC +3)',
                 'body' => '',
             ],
             [
-                'label' => 'Critères — Master',
+                'label' => 'Critères - Master',
                 'title' => 'Master (BAC +5)',
                 'body' => '',
             ],
@@ -74,7 +74,7 @@ class AdmissionSeeder extends Seeder
     private function processus(): void
     {
         $this->poser('admission.processus', [
-            'label' => 'Processus — en-tête',
+            'label' => 'Processus - en-tête',
             'title' => 'Processus d’Admission',
             'intro' => 'Suivez ces étapes simples pour soumettre votre candidature.',
         ], 20);
@@ -89,7 +89,7 @@ class AdmissionSeeder extends Seeder
 
         foreach ($etapes as $rang => [$icone, $titre, $texte]) {
             $this->poser('admission.processus.'.($rang + 1), [
-                'label' => 'Processus — étape '.($rang + 1),
+                'label' => 'Processus - étape '.($rang + 1),
                 'icon' => $icone,
                 'title' => $titre,
                 'intro' => $texte,
@@ -100,7 +100,7 @@ class AdmissionSeeder extends Seeder
     private function programmes(): void
     {
         $this->poser('admission.programmes', [
-            'label' => 'Programmes — en-tête',
+            'label' => 'Programmes - en-tête',
             'title' => 'Nos Programmes Académiques',
             'intro' => 'Découvrez nos formations et leurs débouchés professionnels.',
         ], 30);
@@ -109,7 +109,7 @@ class AdmissionSeeder extends Seeder
     private function faq(): void
     {
         $this->poser('admission.faq', [
-            'label' => 'FAQ — en-tête',
+            'label' => 'FAQ - en-tête',
             'title' => 'Foire aux Questions',
             'intro' => 'Retrouvez ici les réponses aux questions les plus fréquentes sur l’admission.',
         ], 40);
@@ -135,7 +135,7 @@ class AdmissionSeeder extends Seeder
 
         foreach ($questions as $rang => [$titre, $reponse]) {
             $this->poser('admission.faq.'.($rang + 1), [
-                'label' => 'FAQ — question '.($rang + 1),
+                'label' => 'FAQ - question '.($rang + 1),
                 'title' => $titre,
                 'body' => $reponse,
             ], 41 + $rang);

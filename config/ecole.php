@@ -32,7 +32,7 @@ return [
     'whatsapp' => env('ECOLE_WHATSAPP', '242068848344'),
 
     'jours' => env('ECOLE_JOURS', 'Du lundi au samedi'),
-    'horaires' => env('ECOLE_HORAIRES', '8h – 16h'),
+    'horaires' => env('ECOLE_HORAIRES', '8h - 16h'),
 
     'delai_reponse' => env('ECOLE_DELAI_REPONSE', '48 heures ouvrées'),
 

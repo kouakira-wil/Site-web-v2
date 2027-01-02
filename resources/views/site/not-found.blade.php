@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', 'Page introuvable — '.config('app.name'))
+@section('title', 'Page introuvable - '.config('app.name'))
 @section('meta_description', 'La page demandée n’existe pas.')
 @section('smooth_class', 'z-index-3')
 @section('main_class', 'bg-neutral-0')

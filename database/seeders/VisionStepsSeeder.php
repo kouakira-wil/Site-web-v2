@@ -30,7 +30,7 @@ class VisionStepsSeeder extends Seeder
             ],
             [
                 'key' => 'ecole.vision.1',
-                'label' => 'Vision — première étape',
+                'label' => 'Vision - première étape',
                 'group' => 'ecole',
                 'position' => 1,
                 'eyebrow' => 'Formation théorique',
@@ -40,7 +40,7 @@ class VisionStepsSeeder extends Seeder
             ],
             [
                 'key' => 'ecole.vision.2',
-                'label' => 'Vision — deuxième étape',
+                'label' => 'Vision - deuxième étape',
                 'group' => 'ecole',
                 'position' => 2,
                 'eyebrow' => 'Pratique professionnelle',
@@ -50,7 +50,7 @@ class VisionStepsSeeder extends Seeder
             ],
             [
                 'key' => 'ecole.vision.3',
-                'label' => 'Vision — troisième étape',
+                'label' => 'Vision - troisième étape',
                 'group' => 'ecole',
                 'position' => 3,
                 'eyebrow' => 'Carrière et insertion',

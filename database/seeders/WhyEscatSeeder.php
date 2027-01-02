@@ -29,7 +29,7 @@ class WhyEscatSeeder extends Seeder
             ],
             [
                 'key' => 'home.testimonials.1',
-                'label' => 'Pourquoi l’ESCAT — premier argument',
+                'label' => 'Pourquoi l’ESCAT - premier argument',
                 'group' => 'accueil',
                 'position' => 61,
                 'title' => 'Un parcours continu',
@@ -38,7 +38,7 @@ class WhyEscatSeeder extends Seeder
             ],
             [
                 'key' => 'home.testimonials.2',
-                'label' => 'Pourquoi l’ESCAT — second argument',
+                'label' => 'Pourquoi l’ESCAT - second argument',
                 'group' => 'accueil',
                 'position' => 62,
                 'title' => 'Un réseau d’entreprises',

@@ -63,7 +63,7 @@
                 @endif
 
                 <x-admin.field label="Ajouter des images" for="galerie-article"
-                               hint="JPG, PNG, WebP ou AVIF — 4 Mo maximum par fichier."
+                               hint="JPG, PNG, WebP ou AVIF - 4 Mo maximum par fichier."
                                :error="$errors->first('gallery.*')">
                     <input id="galerie-article" type="file" multiple wire:model="gallery" accept="image/*"
                            class="block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-ink file:px-5 file:py-2.5 file:text-sm file:text-paper hover:file:bg-accent">

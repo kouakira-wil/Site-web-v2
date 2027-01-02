@@ -15,7 +15,7 @@
 
     // Une plage n'a de sens qu'à partir de la deuxième année.
     $mention = $depuis > 0 && $depuis < $annee
-        ? $depuis.'–'.$annee
+        ? $depuis.'-'.$annee
         : (string) $annee;
 @endphp
 

@@ -5,7 +5,7 @@
 
 @extends('layouts.site')
 
-@section('title', $tag->name.' : actualités — '.config('app.name'))
+@section('title', $tag->name.' : actualités - '.config('app.name'))
 @section('meta_description', 'Les actualités de l’ESCAT sur le thème « '.$tag->name.' ».')
 @section('smooth_class', 'z-index-3')
 @section('main_class', 'bg-neutral-0 sd3-page')

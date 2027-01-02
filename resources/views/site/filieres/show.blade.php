@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', $project->title.' — '.config('app.name'))
+@section('title', $project->title.' - '.config('app.name'))
 @section('meta_description', $project->excerpt ?? 'Filière enseignée à l’ESCAT.')
 @section('og_type', 'article')
 @if ($apercu = App\Support\ShareImage::url($project->cover_image))

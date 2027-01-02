@@ -77,4 +77,4 @@
                     </div>
                 </section>
 
-                <!-- SD3 — Outcomes as typographic measure strip -->
+                <!-- SD3 - Outcomes as typographic measure strip -->

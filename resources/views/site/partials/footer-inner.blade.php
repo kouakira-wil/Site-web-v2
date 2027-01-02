@@ -69,7 +69,7 @@
                             <div class="w-full lg:w-1/6 md:w-1/3 !text-right">
                                 <div class="!flex !flex-wrap !items-end !gap-6 md:!gap-12 !mb-4">
                                     <div class="footer-2-hours !text-white">
-                                        <span class="!block fz-font-md !opacity-50">Lundi -Samedi </span>
+                                        <span class="!block fz-font-md !opacity-50">Lundi - Samedi </span>
                                         <h3 class="h5 fw-400 common-white">8h - 16h</h3>
                                     </div>
                                 </div>

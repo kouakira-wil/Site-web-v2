@@ -93,7 +93,7 @@
                         @endif
 
                         <x-admin.field label="Téléverser" :for="'bloc-'.$nom"
-                                       hint="JPG, PNG, WebP ou AVIF — 4 Mo maximum."
+                                       hint="JPG, PNG, WebP ou AVIF - 4 Mo maximum."
                                        :error="$errors->first($nom)">
                             <input id="bloc-{{ $nom }}" type="file" accept="image/*" wire:model="{{ $nom }}"
                                    class="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-brand file:px-4 file:py-2 file:text-sm file:text-white hover:file:bg-brand-dark">
@@ -106,7 +106,7 @@
 
             <x-admin.card title="Où s’affiche ce bloc">
                 <p class="text-[13px] leading-relaxed text-app-muted">
-                    {{ $famille }} — <a href="{{ $header->publicUrl() }}" target="_blank" rel="noopener" class="font-medium text-brand hover:underline">voir la page</a>.
+                    {{ $famille }} - <a href="{{ $header->publicUrl() }}" target="_blank" rel="noopener" class="font-medium text-brand hover:underline">voir la page</a>.
                 </p>
                 <p class="mt-3 text-[13px] leading-relaxed text-app-muted">
                     Seuls les champs utilisés par cette section sont proposés ici.

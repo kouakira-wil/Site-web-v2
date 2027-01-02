@@ -25,7 +25,7 @@ class HomeCyclesSeeder extends Seeder
         $blocs = [
             [
                 'key' => 'home.services.1',
-                'label' => 'Cycles — première carte',
+                'label' => 'Cycles - première carte',
                 'position' => 31,
                 'title' => 'CAP',
                 'intro' => 'Une formation courte et pratique pour accéder rapidement au marché du travail.',
@@ -33,7 +33,7 @@ class HomeCyclesSeeder extends Seeder
             ],
             [
                 'key' => 'home.services.2',
-                'label' => 'Cycles — deuxième carte',
+                'label' => 'Cycles - deuxième carte',
                 'position' => 32,
                 'title' => 'Cycle Licence (BAC +3)',
                 'intro' => 'Trois ans pour approfondir un domaine et consolider un projet professionnel.',
@@ -41,7 +41,7 @@ class HomeCyclesSeeder extends Seeder
             ],
             [
                 'key' => 'home.services.3',
-                'label' => 'Cycles — troisième carte',
+                'label' => 'Cycles - troisième carte',
                 'position' => 33,
                 'title' => 'Cycle Master (BAC +5)',
                 'intro' => 'Cinq ans pour devenir expert de son domaine et encadrer des équipes.',

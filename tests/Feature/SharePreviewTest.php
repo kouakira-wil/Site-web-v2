@@ -47,7 +47,7 @@ final class SharePreviewTest extends TestCase
 
         $page = $this->get(route('posts.show', $post))->assertOk()->getContent();
 
-        $this->assertSame('L’ESCAT & "le" réseau — '.config('app.name'), $this->balise($page, 'og:title'));
+        $this->assertSame('L’ESCAT & "le" réseau - '.config('app.name'), $this->balise($page, 'og:title'));
         $this->assertSame('Une accroche.', $this->balise($page, 'og:description'));
         $this->assertSame('summary_large_image', $this->balise($page, 'twitter:card'));
         $this->assertStringStartsWith('http', (string) $this->balise($page, 'og:image'));
