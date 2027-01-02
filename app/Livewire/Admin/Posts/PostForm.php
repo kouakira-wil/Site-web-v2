@@ -9,6 +9,7 @@ use App\Models\Post;
 use App\Models\PostImage;
 use App\Models\Tag;
 use App\Support\OptimizedImage;
+use App\Support\ShortDash;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Layout;
@@ -146,7 +147,7 @@ class PostForm extends Component
     /** Ajoute une étiquette sans quitter l'article ; déjà connue, elle est juste cochée. */
     public function addTag(): void
     {
-        $this->newTag = trim($this->newTag);
+        $this->newTag = ShortDash::clean(trim($this->newTag));
         $tag = Tag::query()->where('name', $this->newTag)->first();
 
         if ($tag === null) {

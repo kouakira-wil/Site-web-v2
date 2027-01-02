@@ -103,7 +103,7 @@
                 </x-admin.field>
             </div>
 
-                <fieldset class="space-y-4 rounded-card bg-white p-6">
+                <fieldset class="min-w-0 space-y-4 rounded-card bg-white p-6">
                     <legend class="font-display text-xl">Étiquettes</legend>
                     <div class="space-y-3">
                         @foreach ($tags as $tag)

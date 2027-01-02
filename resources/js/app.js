@@ -1,4 +1,9 @@
 // Point d'entrée du back-office. Livewire apporte déjà Alpine et ses requêtes.
+import { marquerEquipe } from './mesure.js';
+import { surveillerCollage } from './tirets.js';
+
+surveillerCollage();
+marquerEquipe();
 
 /**
  * Ouvre la fenêtre de confirmation du gabarit d'administration.

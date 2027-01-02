@@ -11,6 +11,8 @@
  * the panel keeps reflowing when its content or the viewport changes.
  */
 
+import { initMesure } from './mesure.js';
+
 const OPEN = 'is-open';
 const DURATION = 350;
 
@@ -617,3 +619,4 @@ function initCopierLien() {
 }
 
 document.addEventListener('DOMContentLoaded', initCopierLien);
+document.addEventListener('DOMContentLoaded', initMesure);

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\Admin\Tags;
 
 use App\Models\Tag;
+use App\Support\ShortDash;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -25,7 +26,7 @@ class TagIndex extends Component
 
     public function create(): void
     {
-        $this->name = trim($this->name);
+        $this->name = ShortDash::clean(trim($this->name));
         $data = $this->validate(['name' => Tag::nameRules()], [], ['name' => 'nom']);
 
         Tag::query()->create($data);
@@ -53,7 +54,7 @@ class TagIndex extends Component
     {
         $tag = Tag::query()->findOrFail($this->editingId);
 
-        $this->editingName = trim($this->editingName);
+        $this->editingName = ShortDash::clean(trim($this->editingName));
         $this->validate(
             ['editingName' => Tag::nameRules($tag)],
             [],

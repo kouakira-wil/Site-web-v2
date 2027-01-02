@@ -17,6 +17,7 @@ use App\Models\ProjectImage;
 use App\Models\Tag;
 use App\Models\TeamMember;
 use App\Models\Testimonial;
+use App\Support\ShortDash;
 use App\View\Components\Site\FilieresMenu;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Lockout;
@@ -32,6 +33,12 @@ use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
 {
+    /** Contenus du site, saisis dans le back-office. */
+    private const CONTENT_MODELS = [
+        Category::class, Cycle::class, PageHeader::class, Post::class, PostImage::class,
+        Project::class, ProjectImage::class, Tag::class, TeamMember::class, Testimonial::class,
+    ];
+
     /**
      * Register any application services.
      */
@@ -50,6 +57,7 @@ class AppServiceProvider extends ServiceProvider
         $this->recheckAccessOnEveryLivewireAction();
         $this->forgetMenuCacheOnContentChange();
         $this->forgetPageCacheOnContentChange();
+        $this->shortenDashesOnSave();
         $this->logAuthenticationActivity();
     }
 
@@ -108,6 +116,16 @@ class AppServiceProvider extends ServiceProvider
         }
     }
 
+    /** Les tirets longs d'un texte collé ne sont jamais enregistrés. */
+    private function shortenDashesOnSave(): void
+    {
+        foreach (self::CONTENT_MODELS as $class) {
+            $class::saving(static function (Model $model): void {
+                ShortDash::cleanModel($model);
+            });
+        }
+    }
+
     /**
      * Le cache des pages publiques (CachePublicPage) est refait dès qu'un
      * contenu affiché sur le site est enregistré ou supprimé.
@@ -116,10 +134,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $invalidate = static fn () => CachePublicPage::invalidate();
 
-        foreach ([
-            Category::class, Cycle::class, PageHeader::class, Post::class, PostImage::class,
-            Project::class, ProjectImage::class, Tag::class, TeamMember::class, Testimonial::class,
-        ] as $class) {
+        foreach (self::CONTENT_MODELS as $class) {
             $class::saved($invalidate);
             $class::deleted($invalidate);
         }

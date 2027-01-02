@@ -2,6 +2,7 @@ import { Editor } from '@tiptap/core';
 import { Placeholder } from '@tiptap/extensions';
 import { Markdown } from '@tiptap/markdown';
 import StarterKit from '@tiptap/starter-kit';
+import { corrigerTirets } from './tirets.js';
 
 /**
  * Éditeur de texte du back-office. Il montre la mise en forme, mais lit et
@@ -23,6 +24,8 @@ export function creerEditeur({ element, contenu, libelle, invite, surModificatio
         content: contenu,
         contentType: 'markdown',
         editorProps: {
+            transformPastedText: corrigerTirets,
+            transformPastedHTML: corrigerTirets,
             attributes: { role: 'textbox', 'aria-multiline': 'true', 'aria-label': libelle, class: 'editeur-texte' },
         },
         onUpdate: ({ editor }) => surModification(editor.isEmpty ? '' : nettoyer(editor.getMarkdown())),
