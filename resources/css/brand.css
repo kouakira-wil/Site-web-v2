@@ -4033,55 +4033,7 @@ a.at-megamenu-title-wrap:focus-visible .at-megamenu-title {
     }
 }
 
-/* Demande d'accord pour la mesure des visites. */
-.escat-mesure {
-    position: fixed;
-    left: 20px;
-    bottom: 20px;
-    z-index: 990;
-    width: min(400px, calc(100vw - 40px));
-    padding: 20px;
-    border: 1px solid var(--escat-bordure);
-    border-radius: 16px;
-    background: var(--escat-surface);
-    box-shadow: 0 12px 40px rgba(12, 13, 16, 0.16);
-}
-
-.escat-mesure[hidden] {
-    display: none;
-}
-
-.escat-mesure p {
-    margin: 0 0 16px;
-    color: var(--escat-texte);
-    font-size: 15px;
-    line-height: 1.5;
-}
-
-.escat-mesure-actions {
-    display: flex;
-    gap: 10px;
-}
-
-/* Même poids pour les deux réponses : refuser doit être aussi simple qu'accepter. */
-.escat-mesure-actions button {
-    flex: 1;
-    min-height: 44px;
-    border: 1px solid var(--escat-brand);
-    border-radius: 999px;
-    background: var(--escat-surface);
-    color: var(--escat-brand);
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 500;
-}
-
-.escat-mesure-actions button:hover {
-    background: var(--escat-brand);
-    color: #ffffff;
-}
-
-.escat-mesure-actions button:focus-visible,
+/* Refus de la mesure des visites, en bas de page. */
 .escat-mesure-lien:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;

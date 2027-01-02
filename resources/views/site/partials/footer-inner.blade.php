@@ -63,7 +63,7 @@
                             <div class="w-full lg:w-5/6 md:w-2/3">
                                 <x-site.copyright />
                                 @if (filled(config('services.google_analytics.id')))
-                                    <button type="button" class="escat-mesure-lien" data-mesure-choix>Gérer les cookies</button>
+                                    <button type="button" class="escat-mesure-lien" data-mesure="{{ config('services.google_analytics.id') }}">Refuser les cookies</button>
                                 @endif
                                 <div class="at-title-anim !overflow-hidden">
                                     <h2 class="footer-2-connect-title !text-white !mb-0 at-title-text text-scale-anim">Restons en contact</h2>

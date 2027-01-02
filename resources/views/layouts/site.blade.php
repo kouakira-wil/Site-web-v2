@@ -109,7 +109,6 @@
     </div>
 
     @include('site.partials.back-to-top')
-    @include('site.partials.bandeau-mesure')
 
     {{-- Libs JS, minus bootstrap.min.js. GSAP and ScrollSmoother ship inside plugin.js. --}}
     <script src="{{ asset('assets/js/vendors/jquery-3.7.1.min.js') }}"></script>

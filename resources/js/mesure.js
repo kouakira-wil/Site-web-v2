@@ -1,12 +1,11 @@
 /**
- * Mesure d'audience (Google Analytics), chargée seulement après accord.
+ * Mesure d'audience (Google Analytics), active dès l'arrivée.
  *
- * Rien n'est demandé à Google avant le clic sur « Accepter ». L'équipe, dont
- * le navigateur a déjà ouvert l'administration, n'est jamais comptée.
+ * Un lien en bas de page permet de refuser. L'équipe, dont le navigateur a
+ * déjà ouvert l'administration, n'est jamais comptée.
  */
 const CLE_CHOIX = 'escat-mesure';
 const CLE_EQUIPE = 'escat-equipe';
-const SIX_MOIS = 182 * 24 * 60 * 60 * 1000;
 
 // Le stockage peut être bloqué par le navigateur : le site doit marcher quand même.
 function lire(cle) {
@@ -21,7 +20,7 @@ function ecrire(cle, valeur) {
     try {
         window.localStorage.setItem(cle, valeur);
     } catch {
-        // Sans stockage, la question sera simplement reposée à la page suivante.
+        // Sans stockage, le refus ne vaut que pour la page en cours.
     }
 }
 
@@ -30,17 +29,10 @@ export function marquerEquipe() {
     ecrire(CLE_EQUIPE, 'oui');
 }
 
-/** Rend « oui », « non », ou null si la question est à poser (ou à reposer après six mois). */
-function choixValable() {
-    const [choix, date] = (lire(CLE_CHOIX) ?? '').split('|');
-
-    return ['oui', 'non'].includes(choix) && Date.now() - Number(date) < SIX_MOIS ? choix : null;
-}
-
 function demarrer(id) {
     window[`ga-disable-${id}`] = false;
 
-    if (document.querySelector('script[data-mesure]')) {
+    if (document.querySelector('script[data-mesure-script]')) {
         return;
     }
 
@@ -53,7 +45,7 @@ function demarrer(id) {
 
     const script = document.createElement('script');
     script.async = true;
-    script.dataset.mesure = '';
+    script.dataset.mesureScript = '';
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
     document.head.append(script);
 }
@@ -72,44 +64,31 @@ function arreter(id) {
 }
 
 export function initMesure() {
-    const bandeau = document.querySelector('[data-mesure-bandeau]');
+    const bouton = document.querySelector('[data-mesure]');
 
-    if (!bandeau) {
+    if (!bouton) {
         return;
     }
 
-    const id = bandeau.dataset.mesureBandeau;
-    const choix = choixValable();
+    const id = bouton.dataset.mesure;
 
-    bandeau.querySelectorAll('[data-mesure-reponse]').forEach((bouton) => {
-        bouton.addEventListener('click', () => {
-            const reponse = bouton.dataset.mesureReponse;
+    const appliquer = (refuse) => {
+        bouton.textContent = refuse ? 'Accepter les cookies' : 'Refuser les cookies';
 
-            ecrire(CLE_CHOIX, `${reponse}|${Date.now()}`);
-            bandeau.hidden = true;
+        if (refuse || lire(CLE_EQUIPE) === 'oui') {
+            arreter(id);
+        } else {
+            demarrer(id);
+        }
+    };
 
-            if (reponse === 'oui' && lire(CLE_EQUIPE) !== 'oui') {
-                demarrer(id);
-            } else {
-                arreter(id);
-            }
-        });
+    let refuse = (lire(CLE_CHOIX) ?? '').startsWith('non');
+
+    bouton.addEventListener('click', () => {
+        refuse = !refuse;
+        ecrire(CLE_CHOIX, refuse ? 'non' : 'oui');
+        appliquer(refuse);
     });
 
-    document.querySelectorAll('[data-mesure-choix]').forEach((bouton) => {
-        bouton.addEventListener('click', () => {
-            bandeau.hidden = false;
-            bandeau.querySelector('button').focus();
-        });
-    });
-
-    if (lire(CLE_EQUIPE) === 'oui') {
-        return;
-    }
-
-    if (choix === 'oui') {
-        demarrer(id);
-    }
-
-    bandeau.hidden = choix !== null;
+    appliquer(refuse);
 }
